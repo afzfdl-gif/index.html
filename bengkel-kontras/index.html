@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGAP — Bengkel Mobil di Bintaro, Tangerang Selatan</title>
+<meta name="description" content="Servis mobil tanpa antre, tanpa tebak harga. Daftar harga jelas, pilih jam lewat WhatsApp, mobil langsung dikerjakan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0D0F;--panel:#17171A;--ink:#F4F1EA;--org:#FF5C1A;--line:#2B2B30;--mut:#A3A099;--wa:#25D366}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.55}
+::selection{background:var(--org);color:#141414}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Ctext x='0' y='170' font-size='34' font-family='sans-serif' font-weight='700' fill='%23F4F1EA' transform='rotate(-32 170 170)'%3EDEMO — B&Z%3C/text%3E%3C/svg%3E")}
+.badge{position:fixed;left:14px;bottom:14px;z-index:61;background:rgba(244,241,234,.92);color:#141414;font-size:12px;padding:7px 12px;border-radius:999px;letter-spacing:.02em;font-weight:600}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(13,13,15,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--org)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:'Archivo',sans-serif;font-size:27px;font-weight:900;letter-spacing:-.01em}
+.btn{display:inline-block;background:var(--org);color:#141414;text-decoration:none;padding:13px 24px;border-radius:6px;font-family:'Archivo',sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.05em;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.12)}
+.btn.wa{background:var(--org);color:#141414}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{border-color:var(--org);color:var(--org);filter:none}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 56px}
+.kicker{color:var(--org);font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(44px,8.4vw,110px);line-height:.99;letter-spacing:-.01em;max-width:11em}
+.hero p{margin:22px 0 30px;font-size:clamp(17px,2vw,20px);color:#C9C5BC;max-width:34em}
+.hero img{width:100%;height:46vh;object-fit:cover;border-radius:10px;margin-top:38px;filter:saturate(.85) contrast(1.06)}
+section{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(30px,4.6vw,54px);line-height:1.05;margin-bottom:14px;letter-spacing:-.005em}
+.sub{color:var(--mut);font-size:17px;max-width:36em;margin-bottom:44px}
+.svc{display:grid;grid-template-columns:64px 1fr auto;gap:8px 20px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.svc:first-of-type{border-top:1px solid var(--line)}
+.svc .no{font-family:'Archivo',sans-serif;font-weight:800;color:var(--org);font-size:22px}
+.svc h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(22px,3vw,29px);text-transform:uppercase;letter-spacing:.01em}
+.svc p{grid-column:2;color:var(--mut);font-size:15.5px;max-width:40em}
+.svc .price{text-align:right}
+.svc .price b{font-family:'Archivo',sans-serif;font-weight:800;color:var(--org);font-size:clamp(20px,2.6vw,27px);display:block}
+.svc .price span{color:var(--mut);font-size:13.5px}
+.svc a.book{grid-column:2;color:var(--org);font-weight:700;font-size:14.5px;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px}
+.step .no{font-family:'Archivo',sans-serif;font-weight:900;font-size:52px;color:var(--org)}
+.step h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;margin:8px 0 6px;text-transform:uppercase}
+.step p{color:var(--mut);font-size:15.5px}
+.pkg{background:var(--org);color:#16130F;border-radius:14px;padding:clamp(30px,5vw,58px)}
+.pkg .kicker{color:#16130F}
+.pkg h2{color:#16130F}
+.pkg .big{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(46px,6.4vw,74px);margin:10px 0 4px}
+.pkg ul{list-style:none;margin:20px 0 30px}
+.pkg li{padding:9px 0;border-bottom:1px solid rgba(22,19,15,.25);font-size:16.5px;font-weight:500}
+.pkg li::before{content:"—  ";color:#16130F;font-weight:800}
+.pkg .btn{background:#141414;color:var(--org)}
+.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px}
+.testi blockquote{font-family:'Archivo',sans-serif;font-weight:600;font-size:21px;line-height:1.45}
+.testi figcaption{margin-top:12px;color:var(--mut);font-size:14.5px;font-family:'Plus Jakarta Sans',sans-serif}
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px}
+.visit h3{font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--org);margin-bottom:8px}
+.visit p{font-size:16.5px}
+footer{padding:44px 0 90px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+footer p{margin-bottom:6px}
+@media(max-width:640px){.svc{grid-template-columns:44px 1fr}.svc .price{grid-column:2;text-align:left}}
+</style>
+</head>
+<body>
+<div class="wm"></div>
+<div class="badge">DEMO · B&Z Web Studio · @bz_devweb</div>
+<nav><div class="wrap">
+  <div class="logo">SIGAP.</div>
+  <a class="btn wa" href="https://wa.me/6282117488321?text=Halo%20SIGAP%2C%20saya%20mau%20booking%20servis%20mobil">Booking servis</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Bengkel Mobil — Bintaro, Tangerang Selatan</div>
+  <h1>Servis mobil tanpa antre, tanpa tebak harga.</h1>
+  <p>Harga setiap layanan tertulis di halaman ini, sebelum mobilmu dibongkar. Pilih jam lewat WhatsApp, datang, mobil langsung dikerjakan.</p>
+  <div>
+    <a class="btn wa" href="https://wa.me/6282117488321?text=Halo%20SIGAP%2C%20saya%20mau%20booking%20servis%20mobil">Pilih jam servis</a>
+    <a class="btn ghost" href="#layanan" style="margin-left:10px">Lihat harga</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1400&q=80&auto=format&fit=crop" alt="Mekanik memeriksa mesin mobil di bengkel SIGAP">
+</div></header>
+
+<section id="layanan"><div class="wrap">
+  <h2>Layanan &amp; harga</h2>
+  <p class="sub">Harga final untuk jasa dan suku cadang standar. Kalau ditemukan kerusakan tambahan, kami foto dan kirim estimasinya dulu — tidak ada yang dikerjakan tanpa persetujuanmu.</p>
+
+  <div class="svc"><div class="no">01</div><h3>Ganti Oli &amp; Filter</h3><div class="price"><b>Rp 350rb</b><span>±45 menit</span></div>
+    <p>Oli mesin 4 liter, filter baru, cek level semua cairan. Untuk yang sudah lewat jadwal dan tidak mau mesinnya menua sebelum waktunya.</p>
+    <a class="book" href="https://wa.me/6282117488321?text=Halo%20SIGAP%2C%20saya%20mau%20booking%20Ganti%20Oli%20%26%20Filter%20(Rp%20350rb)">Booking layanan ini →</a></div>
+
+  <div class="svc"><div class="no">02</div><h3>Tune Up Mesin</h3><div class="price"><b>Rp 450rb</b><span>±90 menit</span></div>
+    <p>Busi, throttle body, filter udara, dan setel ulang idle. Tarikan kembali enteng, konsumsi bensin kembali masuk akal.</p>
+    <a class="book" href="https://wa.me/6282117488321?text=Halo%20SIGAP%2C%20saya%20mau%20booking%20Tune%20Up%20Mesin%20(Rp%20450rb)">Booking layanan ini →</a></div>
+
+  <div class="svc"><div class="no">03</div><h3>Servis Rem</h3><div class="price"><b>Rp 275rb</b><span>±60 menit</span></div>
+    <p>Cek dan ganti kampas, bleeding minyak rem, cek cakram. Rem yang bunyi atau terasa dalam itu bukan hal yang ditunda.</p>
+    <a class="book" href="https://wa.me/6282117488321?text=Halo%20SIGAP%2C%20saya%20mau%20booking%20Servis%20Rem%20(Rp%20275rb)">Booking layanan ini →</a></div>
+
+  <div class="svc"><div class="no">04</div><h3>Servis AC</h3><div class="price"><b>Rp 300rb</b><span>±60 menit</span></div>
+    <p>Isi freon, bersihkan evaporator dan filter kabin, cek kebocoran. AC kembali dingin tanpa bau apek.</p>
+    <a class="book" href="https://wa.me/6282117488321?text=Halo%20SIGAP%2C%20saya%20mau%20booking%20Servis%20AC%20(Rp%20300rb)">Booking layanan ini →</a></div>
+
+  <div class="svc"><div class="no">05</div><h3>Aki Baru + Pasang</h3><div class="price"><b>Rp 850rb</b><span>±30 menit · garansi 12 bulan</span></div>
+    <p>Aki kering standar, dipasang dan dicek pengisiannya sekalian. Aki lama kami hargai sebagai tukar tambah.</p>
+    <a class="book" href="https://wa.me/6282117488321?text=Halo%20SIGAP%2C%20saya%20mau%20booking%20Aki%20Baru%20%2B%20Pasang%20(Rp%20850rb)">Booking layanan ini →</a></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Cara booking</h2>
+  <p class="sub">Tiga langkah, tanpa datang dulu untuk sekadar bertanya.</p>
+  <div class="steps">
+    <div class="step"><div class="no">1</div><h3>Pilih layanan</h3><p>Lihat harga dan estimasi waktunya di halaman ini. Yang tertulis, itu yang dibayar.</p></div>
+    <div class="step"><div class="no">2</div><h3>Pilih jam via WhatsApp</h3><p>Klik tombolnya, pesanmu sudah terisi otomatis. Admin mengonfirmasi slot dalam jam kerja.</p></div>
+    <div class="step"><div class="no">3</div><h3>Datang, langsung dikerjakan</h3><p>Slotmu sudah dicatat. Tidak ada antre ulang dengan walk-in, tidak ada menunggu tanpa kepastian.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="pkg">
+    <div class="kicker">Paket yang paling masuk akal</div>
+    <h2>Servis Berkala Lengkap</h2>
+    <div class="big">Rp 699rb</div>
+    <p style="color:rgba(22,19,15,.72);font-weight:500">Harga satuan total Rp 800rb — hemat Rp 101rb, selesai dalam ±2 jam.</p>
+    <ul>
+      <li>Ganti oli &amp; filter</li>
+      <li>Tune up mesin</li>
+      <li>Cek 21 titik: rem, kaki-kaki, aki, AC, ban</li>
+      <li>Pengingat servis berikutnya via WhatsApp, gratis</li>
+    </ul>
+    <a class="btn wa" href="https://wa.me/6282117488321?text=Halo%20SIGAP%2C%20saya%20mau%20booking%20Paket%20Servis%20Berkala%20Lengkap%20(Rp%20699rb)">Booking paket ini</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Kata pelanggan</h2>
+  <p class="sub">Alasan mereka kembali ke sini, bukan ke bengkel sebelah.</p>
+  <div class="testi">
+    <figure><blockquote>"Yang saya bayar sama persis dengan harga di website. Baru kali ini servis tanpa deg-degan di kasir."</blockquote><figcaption>Dimas Prasetyo — pemilik Avanza, Bintaro</figcaption></figure>
+    <figure><blockquote>"Booking jam 10, jam 10 lewat lima mobil sudah naik lift. Saya bisa atur jadwal kerja di sela-selanya."</blockquote><figcaption>Sari Wulandari — pemilik Brio, Ciputat</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Kunjungi kami</h2>
+  <p class="sub">Datang sesuai jam booking-mu, atau tanya dulu lewat WhatsApp.</p>
+  <div class="visit">
+    <div><h3>Alamat</h3><p>Jl. Bintaro Utama No. 8<br>Bintaro, Tangerang Selatan</p></div>
+    <div><h3>Jam buka</h3><p>Senin–Sabtu · 08.00–17.00<br>Minggu · 09.00–15.00</p></div>
+    <div><h3>WhatsApp</h3><p><a href="https://wa.me/6282117488321?text=Halo%20SIGAP%2C%20saya%20mau%20tanya%20servis%20mobil">0821-1748-8321</a><br>Balasan dalam jam kerja</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Foto: Unsplash. Halaman demo oleh B&Z Web Studio (@bz_devweb) — contoh website untuk bengkel mobil.</p>
+  <p>© 2026 SIGAP Bengkel Mobil — Bintaro, Tangerang Selatan.</p>
+</div></footer>
+</body>
+</html>
