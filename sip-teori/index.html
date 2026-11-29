@@ -61,7 +61,7 @@ footer{position:relative;z-index:1;text-align:center;padding:8px 0 16px;font-siz
 <body>
 <div class="bgpanels" id="bgpanels">
   <div class="panel"><div class="fill"></div></div>
-  <div class="panel"><div class="fill"></div><div class="bgword" id="bgword">MATCHA</div></div>
+  <div class="panel"><div class="fill"></div></div>
   <div class="panel"><div class="fill"></div></div>
 </div>
 <main>
@@ -127,7 +127,6 @@ function setPanels(f, animateIn){
     p.style.background = grad(f);
     if (animateIn) p.animate([{transform:"translateX("+(dir*100)+"%)"},{transform:"translateX(0%)"}],{duration:950, delay:idx*60, easing:EASE, fill:"backwards"});
   });
-  $("bgword").textContent = f.word;
 }
 function setText(f){
   document.documentElement.style.setProperty("--acc", f.acc);
