@@ -52,7 +52,7 @@ a{color:inherit;text-decoration:none}
 .o-backed{font-size:1.65rem;font-weight:500;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:.7rem}
 .o-ftile{display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;background:#f26a2c;color:#fff;font-size:1.15rem;font-weight:600}
 .o-h1{font-size:6.3rem;font-weight:400;line-height:.96;letter-spacing:-.065em;color:var(--ink);margin-top:1.6rem}
-.o-h1 .line{display:block;overflow:hidden}
+.o-h1 .line{display:block;overflow:hidden;padding:.05em .1em .17em;margin:-.05em -.1em -.17em}
 .o-h1 .w{display:inline-block;transform:translateY(110%);animation:o-rise 1s cubic-bezier(.2,.8,.2,1) forwards}
 .o-h1 .taupe{color:var(--taupe)}
 @keyframes o-rise{to{transform:translateY(0)}}
@@ -60,7 +60,7 @@ a{color:inherit;text-decoration:none}
 .o-cta{display:flex;gap:1.2rem;justify-content:center;margin-top:2.6rem}
 .o-cta .o-btn{height:5.4rem;font-size:1.5rem;padding:0 2.8rem}
 .o-handwrap{position:absolute;left:calc(50% - 20.2rem);bottom:-7.5rem;width:42rem;height:56rem;z-index:10;transform-style:preserve-3d;pointer-events:none}
-.o-handwrap canvas{width:100%;height:100%;display:block}
+.o-handwrap canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .4s}
 .o-handwrap img.still{width:100%;height:100%;object-fit:cover;display:none}
 .o-info{position:absolute;left:2.4rem;bottom:2.6rem;width:51rem;max-width:44vw;z-index:20}
 .o-tag{font-family:"JetBrains Mono",monospace;font-size:1rem;color:#77726a;display:flex;align-items:center;gap:.5rem}
@@ -205,6 +205,12 @@ a{color:inherit;text-decoration:none}
 .v-dbtn{margin-top:8px;width:max-content;height:44px;padding:0 22px;border:1px solid var(--cobalt);color:var(--cobalt);display:inline-flex;align-items:center;background:none}
 .v-dright{display:flex;align-items:center;justify-content:center}
 .v-dright svg{height:min(100%,78vh);width:auto;max-width:100%}
+@media (max-height:820px){
+  .v-detail .grid{padding-top:84px}
+  .v-dtitle{font-size:clamp(36px,4.4vw,60px)}
+  .v-dright svg{height:min(70vh,100%)}
+  .v-dleft{gap:12px}
+}
 @media (max-width:767px){
   #room-vasari{--H:min(68vw,40svh);--cy:43%}
   .v-top{height:60px;padding:0 16px}
@@ -358,9 +364,9 @@ const hand={frames:[],tex:null,cur:0,ready:false};
 function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s}
 let prog=null,tex=null;
 try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,1.-(p.y*.5+.5));gl_Position=vec4(p,0.,1.);}'));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D t;void main(){vec4 c=texture2D(t,v);float d=c.g-max(c.r,c.b);float a=1.-smoothstep(.10,.38,d);float sp=smoothstep(.05,.16,d);c.g=mix(c.g,min(c.g,.96*max(c.r,c.b)),sp);gl_FragColor=vec4(c.rgb*a,a);}`));gl.linkProgram(prog);gl.useProgram(prog);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);}catch(e){prog=null}
-function upload(src){gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function upload(src){gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);cv.style.opacity='1'}
 let lastDrawn=-1;
-window.__drawHand=function(fi){if(!prog)return false;const src=hand.frames.length?hand.frames[Math.round(fi)]:stillImg;if(!src||(hand.frames.length&&Math.round(fi)===lastDrawn))return true;try{upload(src);lastDrawn=Math.round(fi)}catch(e){return false}return true};
+window.__drawHand=function(fi){if(!prog)return false;const src=hand.frames.length?hand.frames[Math.round(fi)]:stillImg;if(!src||(src===stillImg&&(!stillImg.complete||!stillImg.naturalWidth))||(hand.frames.length&&Math.round(fi)===lastDrawn))return true;try{upload(src);lastDrawn=Math.round(fi)}catch(e){return false}return true};
 /* capture frames from the clip */
 const vid=$('#oVideo');let lastCap=-1;const fc=document.createElement('canvas');fc.width=660;fc.height=880;const fx=fc.getContext('2d');
 function cap(){if(vid.currentTime-lastCap>=.068||vid.ended){lastCap=vid.currentTime;fx.drawImage(vid,0,0,660,880);const c=document.createElement('canvas');c.width=660;c.height=880;c.getContext('2d').drawImage(fc,0,0);hand.frames.push(c)}if(vid.ended){hand.ready=true}else requestAnimationFrame(cap)}
@@ -414,7 +420,7 @@ $('#vTitle').textContent=FILMS[5].title;$('#vSub').textContent=`${FILMS[5].romaj
 const CIRCLES=[[150,330,0],[340,600,120],[250,120,220],[90,760,300],[400,250,360],[260,860,420],[230,470,180]];
 const maskG=$('#dMaskG');CIRCLES.forEach(([cx,cy])=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',0);maskG.appendChild(c)});
 function coverRect(){let best=null,bd=1e9;tapes.forEach(t=>{const r=Math.abs(rel(t.v,V.s));if(r<bd){bd=r;best=t}});return best.cv.getBoundingClientRect()}
-function openDetail(){const f=FILMS[V.active];$('#dSub').textContent=`${f.romaji} / ${f.kanji}`;$('#dTitle').textContent=f.title;$('#dMeta').textContent=`${f.year} / ${f.genre.toUpperCase()} / ${f.min} MIN`;$('#dSyn').textContent=f.syn;const [sh,x,y,w,h]=CROP['cover-'+f.id];const [url,W,H]=SHEET[sh];const img=$('#dImg');img.setAttribute('href',url);img.setAttribute('x',-x*474/w);img.setAttribute('y',-y*900/h);img.setAttribute('width',W*474/w);img.setAttribute('height',H*900/h);const det=$('#vDetail');det.classList.add('on');const r=coverRect();const vw=innerWidth,vh=innerHeight;const from=`inset(${r.top}px ${vw-r.right}px ${vh-r.bottom}px ${r.left}px round 3px)`;det.style.clipPath=from;const dur=RM?1:1050;const an=det.animate([{clipPath:from},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:dur,easing:'cubic-bezier(.76,0,.18,1)',fill:'both'});an.onfinish=()=>{det.style.clipPath='inset(0px 0px 0px 0px round 0px)'};$$('#vDetail .v-dmask > div').forEach((el,i)=>{el.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:RM?1:900,delay:RM?0:620+i*75,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'})});V.inkT=performance.now()+(RM?-5000:520);V.detail=true}
+function openDetail(){cur.className='v-cursor';const f=FILMS[V.active];$('#dSub').textContent=`${f.romaji} / ${f.kanji}`;$('#dTitle').textContent=f.title;$('#dMeta').textContent=`${f.year} / ${f.genre.toUpperCase()} / ${f.min} MIN`;$('#dSyn').textContent=f.syn;const [sh,x,y,w,h]=CROP['cover-'+f.id];const [url,W,H]=SHEET[sh];const img=$('#dImg');img.setAttribute('href',url);img.setAttribute('x',-x*474/w);img.setAttribute('y',-y*900/h);img.setAttribute('width',W*474/w);img.setAttribute('height',H*900/h);const det=$('#vDetail');det.classList.add('on');const r=coverRect();const vw=innerWidth,vh=innerHeight;const from=`inset(${r.top}px ${vw-r.right}px ${vh-r.bottom}px ${r.left}px round 3px)`;det.style.clipPath=from;const dur=RM?1:1050;const an=det.animate([{clipPath:from},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:dur,easing:'cubic-bezier(.76,0,.18,1)',fill:'both'});an.onfinish=()=>{det.style.clipPath='inset(0px 0px 0px 0px round 0px)'};$$('#vDetail .v-dmask > div').forEach((el,i)=>{el.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:RM?1:900,delay:RM?0:620+i*75,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'})});V.inkT=performance.now()+(RM?-5000:520);V.detail=true}
 function closeDetail(){const det=$('#vDetail');const r=coverRect();const vw=innerWidth,vh=innerHeight;const to=`inset(${r.top}px ${vw-r.right}px ${vh-r.bottom}px ${r.left}px round 3px)`;const an=det.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:to}],{duration:RM?1:850,easing:'cubic-bezier(.76,0,.18,1)',fill:'both'});an.onfinish=()=>{det.classList.remove('on');det.style.clipPath='';[...maskG.children].forEach(c=>c.setAttribute('r',0));V.detail=false;V.inkT=-1}}
 $('#vClose').addEventListener('click',closeDetail);
 /* inputs */
