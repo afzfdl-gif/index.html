@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAZRUL..</title>
+<meta name="description" content="Fazrul Pratama (B&Z Web Studio) builds fast websites for cafés, clinics and local brands — landing pages, ordering systems and booking pages, live in 48 hours.">
+<style>
+:root{--accent:#aa88ff;--text:#dddddd;--muted:#8a8a8a;--chip:#1c1c1c;--line:#2a2a2a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:"SF Mono","Menlo","Consolas","Liberation Mono",monospace;color:var(--text);text-transform:uppercase;font-size:13px;line-height:1.35;letter-spacing:.02em}
+canvas#bg{position:fixed;inset:0;z-index:0;display:block}
+.ui{position:fixed;inset:0;z-index:1;pointer-events:none}
+.ui a{pointer-events:auto;color:inherit}
+.blend{mix-blend-mode:plus-lighter}
+.brand{position:absolute;top:24px;left:24px;display:flex;gap:14px;align-items:flex-start}
+.brand .name{font-size:20px;color:#fff;line-height:1.1}
+.brand .sub{font-size:11px;color:var(--muted);margin-top:2px}
+.counter{position:absolute;top:24px;right:24px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#0a0a0a;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+.tags{position:absolute;top:120px;left:24px;width:320px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+.chip{background:var(--chip);padding:5px 9px;font-size:11px;color:#cfcfcf;cursor:pointer}
+.chip.active{background:#e6e6e6;color:#000}
+.list{position:absolute;top:250px;left:24px;bottom:0;width:320px;overflow-y:auto;scrollbar-width:none;pointer-events:auto}
+.list::-webkit-scrollbar{display:none}
+.card{display:block;padding:18px 0;border-top:1px solid var(--line);text-decoration:none}
+.thumb{height:160px;border-radius:2px;background:#0a0a0a;overflow:hidden}
+.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.meta{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:12px}
+.meta .l{color:#fff;white-space:pre-line}
+.meta .r{color:var(--muted);text-align:right;white-space:pre-line}
+.about{position:absolute;right:90px;top:50%;transform:translateY(-50%);width:380px}
+.about section{margin-bottom:2.2em}
+.about h2{font-size:13px;color:var(--accent);margin-bottom:1em;font-weight:400}
+.about p{text-align:justify;margin-bottom:1em}
+.about ul{list-style:inside}
+.about .links a{display:block;text-decoration:underline;margin:4px 0;transition:opacity .3s}
+.about .links a:hover{opacity:.7}
+@media (max-width:1100px){.about{right:24px;width:320px}}
+@media (max-width:760px){.list,.tags{display:none}.about{left:24px;right:24px;bottom:24px;top:auto;transform:none;width:auto}.about p{text-align:left}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="ui">
+  <div class="brand blend">
+    <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#fff" stroke-width="1.6"/><polygon points="29,20 23.5,21.5 26.4,26.4 21.5,23.5 20,29 18.5,23.5 13.6,26.4 16.5,21.5 11,20 16.5,18.5 13.6,13.6 18.5,16.5 20,11 21.5,16.5 26.4,13.6 23.5,18.5" fill="#fff"/></svg>
+    <div><div class="name">FAZRUL</div><div class="sub">B&amp;Z Web Studio</div></div>
+  </div>
+  <div class="counter blend">16</div>
+  <div class="tags blend" id="tags"></div>
+  <div class="list" id="list"></div>
+  <div class="about blend">
+    <section><h2>[info]</h2><p>Open for new projects — booking this month's builds now. Every website ships with a live demo first, so you see exactly what you pay for before any commitment.</p></section>
+    <section><h2>[aims]</h2><p>I am Fazrul, the developer behind B&amp;Z Web Studio. I build fast, affordable websites for cafés, clinics and local brands — landing pages that sell, ordering systems customers actually finish, and pages that open in a blink on any phone.</p><p>Sixteen projects are live and open to try. Real client work runs on the same standard: ready in 48 hours, 50% down payment, revisions until it feels right.</p></section>
+    <section><h2>[exploring]</h2><ul><li>Landing pages&nbsp;&nbsp;•&nbsp;&nbsp;Online ordering&nbsp;&nbsp;•&nbsp;&nbsp;Booking systems&nbsp;&nbsp;•&nbsp;&nbsp;AI-assisted content</li></ul></section>
+    <section class="links"><h2>[connect]</h2>
+      <a href="https://afzfdl-gif.github.io/index.html/portfolio/" target="_blank" rel="noopener">Index -&gt; B&amp;Z Portfolio</a>
+      <a href="https://wa.me/6282117488321" target="_blank" rel="noopener">WhatsApp -&gt; 0821 1748 8321</a>
+      <a href="mailto:zruldek@gmail.com">Mail -&gt; zruldek@gmail.com</a>
+    </section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+<script>
+/* ---------- UI data ---------- */
+const CHIPS=['All','Landing Page','Bio-Link','Storefront','Ordering','Booking','Cashier','AI Content','Video','Automation'];
+document.getElementById('tags').innerHTML=CHIPS.map((c,i)=>`<span class="chip${i===0?' active':''}">${c}</span>`).join('');
+const CARDS=[
+ ['https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/oraciteslArea.mp4','Lumière / clinic','Booking system\nLive demo','https://afzfdl-gif.github.io/index.html/klinik-kecantikan/'],
+ ['https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/facet-glass-hero.mp4','Arunika / resto','Cashier + QRIS\nLive demo','https://afzfdl-gif.github.io/index.html/makanan-minuman/'],
+ ['https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/stellarmind-hero.mp4','Rindu / café','Multi-branch ordering\nLive demo','https://afzfdl-gif.github.io/index.html/cafe-bakery/'],
+ ['https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/thedropthroughArea.mp4','Crynxpiee / creator','Interactive fan page\nLive site','https://crynxpiee.github.io']];
+document.getElementById('list').innerHTML=CARDS.map(c=>`<a class="card" href="${c[3]}" target="_blank" rel="noopener"><div class="thumb"><video src="${c[0]}" autoplay muted loop playsinline preload="metadata"></video></div><div class="meta"><div class="l">${c[1]}</div><div class="r">${c[2]}</div></div></a>`).join('');
+document.querySelectorAll('.list video').forEach(v=>{v.play().catch(()=>{})});
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));ch.classList.add('active')}));
+
+/* ---------- renderer / scene ---------- */
+const MOBILE=innerWidth<=760;
+const canvas=document.getElementById('bg');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.setClearColor(0x000000,1);
+const camera=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,0.1,1000);
+const CAMBASE=new THREE.Vector3(-1.17,0,6);
+camera.position.copy(CAMBASE);
+const group=new THREE.Group();
+group.position.set(0.343,0.16,-1);
+group.rotation.set(THREE.MathUtils.degToRad(-28.4),THREE.MathUtils.degToRad(390),THREE.MathUtils.degToRad(4.92));
+group.scale.set(5,5,6);
+const scene=new THREE.Scene();
+scene.add(group);
+
+/* ---------- fullscreen pass plumbing ---------- */
+const fsScene=new THREE.Scene();
+const fsCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const fsGeo=new THREE.PlaneGeometry(2,2);
+const fsMesh=new THREE.Mesh(fsGeo,null);
+fsScene.add(fsMesh);
+const VERT=`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`;
+function makeRT(w,h,type){return new THREE.WebGLRenderTarget(w,h,{type:type||THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,stencilBuffer:false,wrapS:THREE.ClampToEdgeWrapping,wrapT:THREE.ClampToEdgeWrapping})}
+function dbl(w,h,type){return{read:makeRT(w,h,type),write:makeRT(w,h,type),swap(){const t=this.read;this.read=this.write;this.write=t}}}
+function blit(target,mat){fsMesh.material=mat;renderer.setRenderTarget(target);renderer.render(fsScene,fsCam);renderer.setRenderTarget(null)}
+function shaderMat(frag,uniforms){return new THREE.ShaderMaterial({vertexShader:VERT,fragmentShader:frag,uniforms,depthTest:false,depthWrite:false})}
+function resBy(base){const a=innerWidth/innerHeight;if(a<1)return{width:Math.round(base*a),height:base};return{width:base,height:Math.round(base/a)}}
+
+/* ---------- fluid simulation ---------- */
+const simR=resBy(256),dyeR=resBy(512);
+const vel=dbl(simR.width,simR.height),dye=dbl(dyeR.width,dyeR.height);
+const pressure=dbl(simR.width,simR.height);
+const divergenceRT=makeRT(simR.width,simR.height),curlRT=makeRT(simR.width,simR.height);
+const simTexel=new THREE.Vector2(1/simR.width,1/simR.height);
+const copyMat=shaderMat(`uniform sampler2D uT;varying vec2 vUv;void main(){gl_FragColor=texture2D(uT,vUv);}`,{uT:{value:null}});
+const splatMat=shaderMat(`uniform sampler2D uTarget;uniform float aspectRatio;uniform vec3 color;uniform vec2 point;uniform float radius;varying vec2 vUv;void main(){vec2 p=vUv-point;p.x*=aspectRatio;vec3 base=texture2D(uTarget,vUv).xyz;vec3 s=exp(-dot(p,p)/radius)*color;gl_FragColor=vec4(base+s,1.);}`,{uTarget:{value:null},aspectRatio:{value:innerWidth/innerHeight},color:{value:new THREE.Vector3()},point:{value:new THREE.Vector2()},radius:{value:0}});
+const advectMat=shaderMat(`uniform sampler2D uVelocity;uniform sampler2D uSource;uniform vec2 texelSize;uniform float dt;uniform float dissipation;varying vec2 vUv;void main(){vec2 coord=vUv-dt*texture2D(uVelocity,vUv).xy*texelSize;gl_FragColor=texture2D(uSource,coord)*dissipation;}`,{uVelocity:{value:null},uSource:{value:null},texelSize:{value:simTexel},dt:{value:1/60},dissipation:{value:1}});
+const curlMat=shaderMat(`uniform sampler2D uVelocity;uniform vec2 texelSize;varying vec2 vUv;void main(){float L=texture2D(uVelocity,vUv-vec2(texelSize.x,0.)).y;float R=texture2D(uVelocity,vUv+vec2(texelSize.x,0.)).y;float B=texture2D(uVelocity,vUv-vec2(0.,texelSize.y)).x;float T=texture2D(uVelocity,vUv+vec2(0.,texelSize.y)).x;gl_FragColor=vec4(.5*(R-L-(T-B)),0.,0.,1.);}`,{uVelocity:{value:null},texelSize:{value:simTexel}});
+const vortMat=shaderMat(`uniform sampler2D uVelocity;uniform sampler2D uCurl;uniform vec2 texelSize;uniform float curl;uniform float dt;varying vec2 vUv;void main(){float L=texture2D(uCurl,vUv-vec2(texelSize.x,0.)).x;float R=texture2D(uCurl,vUv+vec2(texelSize.x,0.)).x;float B=texture2D(uCurl,vUv-vec2(0.,texelSize.y)).x;float T=texture2D(uCurl,vUv+vec2(0.,texelSize.y)).x;float C=texture2D(uCurl,vUv).x;vec2 force=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));force/=max(length(force),.0001);force*=curl*C;force.y*=-1.;vec2 v=texture2D(uVelocity,vUv).xy;v+=force*dt;gl_FragColor=vec4(v,0.,1.);}`,{uVelocity:{value:null},uCurl:{value:null},texelSize:{value:simTexel},curl:{value:30},dt:{value:1/60}});
+const divMat=shaderMat(`uniform sampler2D uVelocity;uniform vec2 texelSize;varying vec2 vUv;void main(){float L=texture2D(uVelocity,vUv-vec2(texelSize.x,0.)).x;float R=texture2D(uVelocity,vUv+vec2(texelSize.x,0.)).x;float B=texture2D(uVelocity,vUv-vec2(0.,texelSize.y)).y;float T=texture2D(uVelocity,vUv+vec2(0.,texelSize.y)).y;vec2 c=texture2D(uVelocity,vUv).xy;if(vUv.x-texelSize.x<0.)L=-c.x;if(vUv.x+texelSize.x>1.)R=-c.x;if(vUv.y-texelSize.y<0.)B=-c.y;if(vUv.y+texelSize.y>1.)T=-c.y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}`,{uVelocity:{value:null},texelSize:{value:simTexel}});
+const clearMat=shaderMat(`uniform sampler2D uT;uniform float value;varying vec2 vUv;void main(){gl_FragColor=vec4(texture2D(uT,vUv).xyz*value,1.);}`,{uT:{value:null},value:{value:0.95}});
+const pressureMat=shaderMat(`uniform sampler2D uPressure;uniform sampler2D uDivergence;uniform vec2 texelSize;varying vec2 vUv;void main(){float L=texture2D(uPressure,vUv-vec2(texelSize.x,0.)).x;float R=texture2D(uPressure,vUv+vec2(texelSize.x,0.)).x;float B=texture2D(uPressure,vUv-vec2(0.,texelSize.y)).x;float T=texture2D(uPressure,vUv+vec2(0.,texelSize.y)).x;float div=texture2D(uDivergence,vUv).x;gl_FragColor=vec4((L+R+B+T-div)*.25,0.,0.,1.);}`,{uPressure:{value:null},uDivergence:{value:null},texelSize:{value:simTexel}});
+const gradMat=shaderMat(`uniform sampler2D uPressure;uniform sampler2D uVelocity;uniform vec2 texelSize;varying vec2 vUv;void main(){float L=texture2D(uPressure,vUv-vec2(texelSize.x,0.)).x;float R=texture2D(uPressure,vUv+vec2(texelSize.x,0.)).x;float B=texture2D(uPressure,vUv-vec2(0.,texelSize.y)).x;float T=texture2D(uPressure,vUv+vec2(0.,texelSize.y)).x;vec2 v=texture2D(uVelocity,vUv).xy;v-=vec2(R-L,T-B);gl_FragColor=vec4(v,0.,1.);}`,{uPressure:{value:null},uVelocity:{value:null},texelSize:{value:simTexel}});
+function splat(x0,y0,x1,y1,dxPx,dyPx,lenPx){
+  const aspect=innerWidth/innerHeight;
+  const rUV=THREE.MathUtils.clamp(lenPx,0,5)/5*60*(MOBILE?0.48:0.6)/200;
+  const mult=THREE.MathUtils.clamp(lenPx,0,15)/15*10;
+  const steps=Math.min(8,Math.max(1,Math.ceil(lenPx/12)));
+  for(let i=0;i<=steps;i++){
+    const t=i/steps,px=(x0+(x1-x0)*t)/innerWidth,py=1-(y0+(y1-y0)*t)/innerHeight;
+    splatMat.uniforms.point.value.set(px,py);
+    splatMat.uniforms.aspectRatio.value=aspect;
+    splatMat.uniforms.radius.value=rUV*rUV*Math.max(1,aspect);
+    splatMat.uniforms.uTarget.value=vel.read.texture;
+    splatMat.uniforms.color.value.set(dxPx*mult*.02,-dyPx*mult*.02,1);
+    blit(vel.write,splatMat);vel.swap();
+    splatMat.uniforms.uTarget.value=dye.read.texture;
+    splatMat.uniforms.color.value.set(1,1,1);
+    blit(dye.write,splatMat);dye.swap();
+  }
+}
+function stepFluid(dt){
+  curlMat.uniforms.uVelocity.value=vel.read.texture;blit(curlRT,curlMat);
+  vortMat.uniforms.uVelocity.value=vel.read.texture;vortMat.uniforms.uCurl.value=curlRT.texture;vortMat.uniforms.dt.value=dt;blit(vel.write,vortMat);vel.swap();
+  divMat.uniforms.uVelocity.value=vel.read.texture;blit(divergenceRT,divMat);
+  clearMat.uniforms.uT.value=pressure.read.texture;clearMat.uniforms.value.value=0.95;blit(pressure.write,clearMat);pressure.swap();
+  pressureMat.uniforms.uDivergence.value=divergenceRT.texture;
+  for(let i=0;i<5;i++){pressureMat.uniforms.uPressure.value=pressure.read.texture;blit(pressure.write,pressureMat);pressure.swap()}
+  gradMat.uniforms.uPressure.value=pressure.read.texture;gradMat.uniforms.uVelocity.value=vel.read.texture;blit(vel.write,gradMat);vel.swap();
+  advectMat.uniforms.uVelocity.value=vel.read.texture;advectMat.uniforms.uSource.value=vel.read.texture;advectMat.uniforms.texelSize.value=simTexel;advectMat.uniforms.dt.value=dt;advectMat.uniforms.dissipation.value=0.98;blit(vel.write,advectMat);vel.swap();
+  advectMat.uniforms.uVelocity.value=vel.read.texture;advectMat.uniforms.uSource.value=dye.read.texture;advectMat.uniforms.dissipation.value=0.97;blit(dye.write,advectMat);dye.swap();
+}
+</script>
+<script>
+/* ---------- particle system ---------- */
+const SIZE=MOBILE?128:512,COUNT=SIZE*SIZE;
+function dataTex(arr){const t=new THREE.DataTexture(arr,SIZE,SIZE,THREE.RGBAFormat,THREE.FloatType);t.minFilter=THREE.NearestFilter;t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t}
+const originArr=new Float32Array(COUNT*4),randArr=new Float32Array(COUNT*4);
+for(let i=0;i<COUNT;i++){originArr[i*4]=Math.random()*2-1;originArr[i*4+1]=Math.random()*2-1;originArr[i*4+2]=Math.random()*2-1;originArr[i*4+3]=1;for(let k=0;k<4;k++)randArr[i*4+k]=Math.random()}
+const originTex=dataTex(originArr),randTex=dataTex(randArr);
+const canFloat=!!renderer.getContext().getExtension('EXT_color_buffer_float');
+const posType=canFloat?THREE.FloatType:THREE.HalfFloatType;
+const pos=dbl(SIZE,SIZE,posType);
+copyMat.uniforms.uT.value=originTex;blit(pos.read,copyMat);blit(pos.write,copyMat);
+const GLSL_NOISE=`
+vec3 curlNoise(vec3 p){
+  vec3 c1=vec3(1.3*cos(1.3*p.y)-1.5*cos(1.5*p.z),1.7*cos(1.7*p.z)-1.9*cos(1.9*p.x),1.1*cos(1.1*p.x)-1.3*cos(1.3*p.y));
+  vec3 q=p*2.3+vec3(5.2,1.3,2.8);
+  vec3 c2=vec3(1.3*cos(1.3*q.y)-1.5*cos(1.5*q.z),1.7*cos(1.7*q.z)-1.9*cos(1.9*q.x),1.1*cos(1.1*q.x)-1.3*cos(1.3*q.y));
+  return normalize(c1+0.5*c2+1e-5);
+}`;
+const GLSL_SDF=`
+vec3 qrot(vec3 p){return vec3(p.z,p.x,p.y);}
+float sdfShape(vec3 p){
+  p.z=sqrt(p.z*p.z+0.0215)-sqrt(0.012);
+  p=qrot(p);
+  float L=length(p);
+  if(L>0.8)return L-0.7;
+  float tw=p.y*1.8;float c=cos(tw),s=sin(tw);
+  p.xz=mat2(c,-s,s,c)*p.xz;
+  float ang=atan(p.z,p.x);
+  float ring=length(vec2(length(p.xz)-0.42,p.y));
+  float r=0.16+0.045*sin(ang*3.0+p.y*5.0)+0.03*sin(ang*5.0-p.y*3.0);
+  return ring-r;
+}
+vec3 sdfNormal(vec3 p){
+  float e=0.001;
+  return normalize(vec3(
+    sdfShape(p+vec3(e,0.,0.))-sdfShape(p-vec3(e,0.,0.)),
+    sdfShape(p+vec3(0.,e,0.))-sdfShape(p-vec3(0.,e,0.)),
+    sdfShape(p+vec3(0.,0.,e))-sdfShape(p-vec3(0.,0.,e)))));
+}`;
+const simMat=shaderMat(`
+uniform sampler2D uPos;uniform sampler2D uOrigin;uniform sampler2D uRand;
+uniform float uTime;uniform float uHZ;
+uniform sampler2D uVel;uniform sampler2D uDye;
+uniform mat4 uProj;uniform mat4 uModel;uniform mat3 uCamRot;
+varying vec2 vUv;
+${GLSL_NOISE}
+${GLSL_SDF}
+void main(){
+  vec3 p=texture2D(uPos,vUv).xyz;
+  vec3 origin=texture2D(uOrigin,vUv).xyz;
+  if(length(p)>0.7)p*=0.5;
+  p+=curlNoise(p*0.1+uTime*0.05)*0.0002*uHZ;
+  vec3 grad=sdfNormal(p);
+  float sdf=sdfShape(p);
+  p+=cross(normalize(p+1e-5),normalize(grad+1e-5))*0.0005;
+  p+=-grad*sdf*0.5;
+  p+=(origin-p)*0.0002*uHZ;
+  vec4 clip=uProj*uModel*vec4(p,1.0);
+  vec2 suv=clip.xy/clip.w*0.5+0.5;
+  vec3 flow=uCamRot*vec3(texture2D(uVel,suv).xy,0.0);
+  float dens=texture2D(uDye,suv).r;
+  p+=flow*0.0001*uHZ*0.4*dens;
+  gl_FragColor=vec4(p,1.0);
+}`,{uPos:{value:null},uOrigin:{value:originTex},uRand:{value:randTex},uTime:{value:0},uHZ:{value:1},uVel:{value:null},uDye:{value:null},uProj:{value:new THREE.Matrix4()},uModel:{value:new THREE.Matrix4()},uCamRot:{value:new THREE.Matrix3()}});
+const matcapTex=new THREE.TextureLoader().load('data:image/png;base64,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');
+const pointsGeo=new THREE.BufferGeometry();
+{const posArr=new Float32Array(COUNT*3),rndArr=new Float32Array(COUNT*4);
+for(let i=0;i<COUNT;i++){posArr[i*3]=((i%SIZE)+0.5)/SIZE;posArr[i*3+1]=((Math.floor(i/SIZE))+0.5)/SIZE;posArr[i*3+2]=0;rndArr.set(randArr.subarray(i*4,i*4+4),i*4)}
+pointsGeo.setAttribute('position',new THREE.BufferAttribute(posArr,3));
+pointsGeo.setAttribute('random',new THREE.BufferAttribute(rndArr,4));}
+const pointsMat=new THREE.ShaderMaterial({
+  uniforms:{uPos:{value:null},uTime:{value:0},uDPR:{value:Math.min(devicePixelRatio,2)},uMatcap:{value:matcapTex}},
+  vertexShader:`
+    attribute vec4 random;
+    uniform sampler2D uPos;uniform float uDPR;
+    varying vec4 vRnd;varying float vScale;
+    void main(){
+      vec3 p=texture2D(uPos,position.xy).xyz;
+      p*=mix(1.0,1.5,pow(random.y,150.0));
+      vec4 mv=modelViewMatrix*vec4(p,1.0);
+      float dist=length(mv.xyz);
+      float scale=smoothstep(3.0,15.0,dist)*mix(0.5,1.0,random.z);
+      vScale=scale;vRnd=random;
+      gl_PointSize=0.04*uDPR*2.0*scale*(1000.0/dist);
+      gl_Position=projectionMatrix*mv;
+    }`,
+  fragmentShader:`
+    uniform sampler2D uMatcap;uniform float uTime;
+    varying vec4 vRnd;varying float vScale;
+    vec3 blendSoft(vec3 b,vec3 f){return (1.0-2.0*f)*b*b+2.0*b*f;}
+    vec3 blendOver(vec3 b,vec3 f){return mix(2.0*b*f,1.0-2.0*(1.0-b)*(1.0-f),step(0.5,b));}
+    void main(){
+      vec2 pc=gl_PointCoord-0.5;
+      if(dot(pc,pc)>0.25)discard;
+      if(vScale<0.1)discard;
+      vec3 col=mix(vec3(0.0),vec3(0.2),vRnd.x);
+      col=mix(col,vec3(0.6,0.45,1.0),pow(vRnd.z,100.0));
+      float sparkle=0.5+(0.4+sin(uTime*4.0+vRnd.y*20.0))*pow(vRnd.z,10.0)*2.5;
+      float ang=sin(uTime+vRnd.z*20.0)*0.5+1.0;
+      float ca=cos(ang),sa=sin(ang);
+      vec2 muv=(gl_PointCoord-0.5)*mat2(ca,-sa,sa,ca)+0.5;
+      vec3 mc=texture2D(uMatcap,muv).rgb;
+      col=mix(col,blendSoft(col,mc),0.8);
+      col=mix(col,blendOver(col,mc),0.2);
+      col*=sparkle;
+      gl_FragColor=vec4(col,1.0);
+    }`,
+  transparent:true,depthWrite:false,depthTest:true,blending:THREE.AdditiveBlending});
+const points=new THREE.Points(pointsGeo,pointsMat);
+points.frustumCulled=false;
+group.add(points);
+
+/* ---------- input ---------- */
+const mouse={x:innerWidth/2,y:innerHeight/2,px:innerWidth/2,py:innerHeight/2,lastT:0,moved:false};
+function feedPointer(x,y){
+  const now=performance.now();
+  if(now-mouse.lastT>50){mouse.px=x;mouse.py=y}
+  const dx=x-mouse.px,dy=y-mouse.py,len=Math.hypot(dx,dy);
+  if(len>0.01)splat(mouse.px,mouse.py,x,y,dx,dy,len);
+  mouse.px=x;mouse.py=y;mouse.x=x;mouse.y=y;mouse.lastT=now;mouse.moved=true;
+}
+addEventListener('pointermove',e=>feedPointer(e.clientX,e.clientY));
+addEventListener('pointerdown',e=>feedPointer(e.clientX,e.clientY));
+addEventListener('touchmove',e=>{const t=e.touches[0];if(t)feedPointer(t.clientX,t.clientY)},{passive:true});
+addEventListener('resize',()=>{
+  renderer.setSize(innerWidth,innerHeight);
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+});
+
+/* ---------- main loop ---------- */
+const clock=new THREE.Clock();
+const projTmp=new THREE.Matrix4(),viewInv=new THREE.Matrix4();
+function animate(){
+  requestAnimationFrame(animate);
+  const dt=Math.min(clock.getDelta(),0.05);
+  const t=clock.elapsedTime;
+  stepFluid(1/60);
+  /* particle sim */
+  group.updateMatrixWorld();
+  camera.updateMatrixWorld();
+  viewInv.copy(camera.matrixWorld).invert();
+  projTmp.multiplyMatrices(camera.projectionMatrix,viewInv);
+  simMat.uniforms.uPos.value=pos.read.texture;
+  simMat.uniforms.uTime.value=t;
+  simMat.uniforms.uHZ.value=dt*60;
+  simMat.uniforms.uVel.value=vel.read.texture;
+  simMat.uniforms.uDye.value=dye.read.texture;
+  simMat.uniforms.uProj.value.copy(projTmp);
+  simMat.uniforms.uModel.value.copy(group.matrixWorld);
+  simMat.uniforms.uCamRot.value.setFromMatrix4(camera.matrixWorld);
+  blit(pos.write,simMat);pos.swap();
+  pointsMat.uniforms.uPos.value=pos.read.texture;
+  pointsMat.uniforms.uTime.value=t;
+  /* gaze camera */
+  const mx=(mouse.x/innerWidth)*2-1,my=(mouse.y/innerHeight)*2-1;
+  const target=new THREE.Vector3(CAMBASE.x+mx*-1,CAMBASE.y+my*2,CAMBASE.z);
+  camera.position.lerp(target,0.05);
+  camera.lookAt(0,0,0);
+  renderer.setRenderTarget(null);
+  renderer.render(scene,camera);
+}
+animate();
+</script>
+</body>
+</html>
