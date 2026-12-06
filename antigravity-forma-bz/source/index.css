@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Demo cards: rise from below, one by one (teasing tempo), then slow photo zoom */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(112%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.demo-rise {
+  opacity: 0;
+  animation: rise-in 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.demo-img {
+  animation: kenburns 7s ease-in-out infinite alternate;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fade-in 0.8s ease forwards;
+}
+
+/* Tab view swap: old view is replaced, new one slides in */
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-in {
+  animation: view-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
