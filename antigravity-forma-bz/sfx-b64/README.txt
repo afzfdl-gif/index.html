@@ -1,0 +1,4 @@
+SFX pack for FormaIntroV2 (Remotion). Decode each .b64.txt to the original audio file:
+PowerShell: [IO.File]::WriteAllBytes("whoosh-fast.mp3", [Convert]::FromBase64String((Get-Content whoosh-fast.mp3.b64.txt -Raw)))
+Files: whoosh-fast, pop-soft, riser-reveal, impact-title, boom-meme, shimmer-logo, ui-click, ding-success, glitch-burst, paper-swish, text-tick (all .mp3, B&Z signature kit) + tick-fs384187/fs528561/fs721514 (.ogg, CC0 ticks).
+Placement map: element/card entrance = pop-soft; camera zoom/whip-pan/portal = whoosh-fast; text per letter = text-tick or tick-*; word reveal = pop-soft; numbers count-up = tick-* rapid; CTA click = ui-click; success/final logo = ding-success + shimmer-logo; title slam = impact-title; data/glitch moment = glitch-burst; paper/page move = paper-swish; build-up = riser-reveal; meme punch = boom-meme (sparingly).
