@@ -75,18 +75,13 @@ rebranded as the B&Z Web Studio profile page. Content language: Indonesian.
 
 ## Media replacements (our own assets WIN over the brief's asset table)
 All four files are provided in this package as base64 text; decode them first.
-- HERO VIDEO: use hero-loop.b64.txt (1080x1080, 25 fps, 106 frames, 4.24 s,
-  frame 100 = frame 0) instead of the brief's hero video URL. It shows ONLY the
-  rippling velvet sheets on the pale stage ground - no object. Poster:
-  hero-poster.b64.txt (JPG) instead of the brief's hero poster URL. The
-  LoopPair system, sizes, mask and placement from the brief are unchanged.
-- LOGO PLAQUE (the hero object): Fazrul's EXACT logo PNG (logo-bz.b64.txt) as
-  an <img> layered over the hero video, standing on the fabric: absolute in
-  the stage, left 150u, top 165u, width 335u, z-index 2 (above the videos,
-  below the headline block), filter drop-shadow(0 30u 30u rgba(20,17,35,.35)),
-  slow float animation (translateY 0 -> -9u -> 0, 6 s ease-in-out infinite;
-  disabled under prefers-reduced-motion). Mobile: width 185u, left 50% with
-  translateX(-50%), top 300u. NEVER redraw, regenerate or re-letter this logo.
+- HERO VIDEO: use hero3d-loop.b64.txt (1080x1080, 25 fps, 106 frames, 4.24 s,
+  frame 100 = frame 0) instead of the brief's hero video URL. It is the full
+  hero scene: Fazrul's B&Z letters as glossy 3D ceramic objects (B white, &
+  green, Z white, green sphere dot) standing on the rippling velvet sheets,
+  pale grey ground matching the stage. Poster: hero3d-poster.b64.txt (JPG).
+  The LoopPair system, sizes, mask and placement from the brief are unchanged.
+  There is NO separate logo plaque layer - the letters are in the scene.
 - ICON SHEET: use icons-loop.b64.txt (1920x1080, 25 fps, 106 frames, frame
   100 = frame 0) instead of the brief's icon-sheet video URL, and
   icons-poster.b64.txt (JPG, 2688x1520, same layout) instead of the brief's
