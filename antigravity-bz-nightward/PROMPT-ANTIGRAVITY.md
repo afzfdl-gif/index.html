@@ -53,14 +53,15 @@ rebranded as the B&Z Web Studio profile page. Content language: Indonesian.
 - Paragraph: "Tiga paket, harga jelas di depan, jadi dalam 48 jam. DP cukup 50%
   untuk mengunci jadwal - sisanya setelah website live dan kamu puas."
 - Link: "Lihat Karya" -> #partners (28u white arrow circle, same construction).
-- Cards (titles/descriptions replace the brief's; icon crops unchanged):
-  /01 Title "Bio-Link & Toko Mini" - Description: "Satu link untuk semua:
-      katalog, harga, dan tombol pesan langsung ke WhatsApp. Mulai Rp200rb."
-  /02 Title two lines "Landing Page<br>yang Menjual" (two-line positioning rules
-      from the brief apply) - Description: "Halaman promo satu fokus yang
-      mengubah pengunjung menjadi pelanggan. Mulai Rp500rb."
-  /03 Title "Company Profile" - Description: "Profil perusahaan profesional
-      yang membuat klien percaya sejak klik pertama. Mulai Rp1jt."
+- Cards (titles/descriptions replace the brief's; icon crops unchanged).
+  The three cards are Fazrul's three crafts - web, apps, video:
+  /01 Title "Developer Web" - Description: "Website & landing page yang
+      mengubah pengunjung jadi pelanggan. Mulai Rp200rb, jadi 48 jam."
+  /02 Title two lines "Aplikasi Web<br>Custom" (two-line positioning rules
+      from the brief apply) - Description: "Kasir online, sistem booking, dan
+      dashboard yang dibangun mengikuti alur bisnismu."
+  /03 Title "Video Editing" - Description: "Video promosi dan konten Shorts
+      dengan motion & sound design yang menjual."
   "Learn more" text becomes "Pesan Paket Ini" ->
   https://wa.me/6282117488321 (same circle-arrow construction, both faces).
 
@@ -71,6 +72,30 @@ rebranded as the B&Z Web Studio profile page. Content language: Indonesian.
 - After building, save it as bz-nightward/index.html and report the full local
   path. Also verify at 1440x900 and 390x844: no clipped headline, cards rise,
   marquee moves, icons key out on both card faces.
+
+## Media replacements (our own assets WIN over the brief's asset table)
+All four files are provided in this package as base64 text; decode them first.
+- HERO VIDEO: use hero-loop.b64.txt (1080x1080, 25 fps, 106 frames, 4.24 s,
+  frame 100 = frame 0) instead of the brief's hero video URL. It shows ONLY the
+  rippling velvet sheets on the pale stage ground - no object. Poster:
+  hero-poster.b64.txt (JPG) instead of the brief's hero poster URL. The
+  LoopPair system, sizes, mask and placement from the brief are unchanged.
+- LOGO PLAQUE (the hero object): Fazrul's EXACT logo PNG (logo-bz.b64.txt) as
+  an <img> layered over the hero video, standing on the fabric: absolute in
+  the stage, left 150u, top 165u, width 335u, z-index 2 (above the videos,
+  below the headline block), filter drop-shadow(0 30u 30u rgba(20,17,35,.35)),
+  slow float animation (translateY 0 -> -9u -> 0, 6 s ease-in-out infinite;
+  disabled under prefers-reduced-motion). Mobile: width 185u, left 50% with
+  translateX(-50%), top 300u. NEVER redraw, regenerate or re-letter this logo.
+- ICON SHEET: use icons-loop.b64.txt (1920x1080, 25 fps, 106 frames, frame
+  100 = frame 0) instead of the brief's icon-sheet video URL, and
+  icons-poster.b64.txt (JPG, 2688x1520, same layout) instead of the brief's
+  icon still URL. The sheet is OUR icons on the same #100c20 ground with the
+  SAME crop geometry, so the brief's crop coordinates, poster percentages and
+  WebGL keying shader apply unchanged. Icon meanings: crop 1 = web developer
+  (browser with </>), crop 2 = web apps (phone + gear), crop 3 = video
+  editing (player + timeline).
+- The brief's Higgsfield video/poster URLs are NOT used anywhere.
 # Nightward: Calm Defence for Busy Teams (full landing page brief)
 
 Build a single-file, three-section landing page for Nightward, a fictional cybersecurity company. The concept is "security sold as comfort": a thick blackish-indigo frame holds a pale grey stage. On the stage, rippling velvet sheets in periwinkle, indigo, lilac and butter cushion one white ceramic shield. Below the hero, two dark panels continue the frame colour, so scrolling feels like going deeper inside the vault: a partners marquee, then three service cards with live 3D icons.
