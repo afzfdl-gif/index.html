@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TATAP — Eyewear Hero (test konsep MotionSites #33 Eyewear Store)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#e9e9e7; --ink:#101010; --accent:#101010;
+    --tint:#e9e9e7;
+  }
+  body{
+    font-family:"Helvetica Neue", Arial, sans-serif;
+    background:var(--tint); color:var(--ink);
+    height:100vh; overflow:hidden;
+    transition:background .8s cubic-bezier(.7,0,.2,1);
+    display:flex; flex-direction:column;
+  }
+  /* nav mungil letterspaced — pola umum MotionSites */
+  nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:26px 44px; font-size:12px; letter-spacing:.28em; text-transform:uppercase;
+    position:relative; z-index:5;
+  }
+  nav .brand{ font-weight:800; font-size:15px; letter-spacing:.12em; }
+  nav .links{ display:flex; gap:38px; opacity:.75; }
+  nav .links span{ cursor:pointer; }
+  nav .cta{
+    background:var(--ink); color:#fff; padding:10px 20px; border-radius:99px;
+    letter-spacing:.18em; font-size:11px; cursor:pointer;
+  }
+  main{ flex:1; position:relative; display:flex; align-items:center; justify-content:center; }
+  /* kata raksasa = bagian dari gambar (pola Eyewear Store: EYEWEAR/STORE bertumpuk tengah) */
+  .giant{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; z-index:1; pointer-events:none;
+    line-height:.86; text-align:center;
+  }
+  .giant .l1,.giant .l2{
+    font-weight:900; letter-spacing:-.01em; text-transform:uppercase;
+    font-size:clamp(90px, 19vw, 265px);
+  }
+  .giant .l2{ color:transparent; -webkit-text-stroke:2px var(--ink); }
+  /* produk melayang menimpa garis tengah tipe */
+  .stage{ position:relative; z-index:2; width:min(680px,72vw); }
+  .glasses-wrap{
+    animation:floaty 5s ease-in-out infinite;
+    filter:drop-shadow(0 42px 28px rgba(0,0,0,.28));
+  }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0) rotate(-1.2deg);} 50%{ transform:translateY(-14px) rotate(1.2deg);} }
+  .glasses{ width:100%; display:block; transition:filter .18s ease, transform .18s ease, opacity .18s ease; }
+  .glasses.blur{ filter:blur(14px); transform:translateX(var(--dir,60px)) scale(.96); opacity:.25; }
+  /* kontrol bawah: nama frame, harga, titik carousel — seminimal pola aslinya */
+  .below{
+    position:relative; z-index:3; text-align:center; padding-bottom:38px;
+  }
+  .frame-name{ font-size:13px; letter-spacing:.34em; text-transform:uppercase; }
+  .frame-name b{ font-weight:800; }
+  .price{ margin-top:8px; font-size:13px; opacity:.6; letter-spacing:.12em; }
+  .dots{ margin-top:18px; display:flex; gap:10px; justify-content:center; align-items:center; }
+  .dot{
+    width:26px; height:26px; border-radius:50%; border:2px solid transparent;
+    cursor:pointer; display:grid; place-items:center; transition:.25s;
+  }
+  .dot i{ width:12px; height:12px; border-radius:50%; display:block; }
+  .dot.active{ border-color:var(--ink); }
+  .arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:4;
+    width:52px; height:52px; border-radius:50%; border:1px solid rgba(0,0,0,.25);
+    background:transparent; font-size:19px; cursor:pointer; color:var(--ink);
+    transition:.25s;
+  }
+  .arrow:hover{ background:var(--ink); color:#fff; }
+  .arrow.prev{ left:44px; } .arrow.next{ right:44px; }
+  .tag{
+    position:absolute; left:44px; bottom:38px; z-index:3;
+    font-size:11px; letter-spacing:.3em; text-transform:uppercase; opacity:.55; line-height:2;
+  }
+  @media (max-width:700px){ nav .links{display:none;} .tag{display:none;} }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="brand">TATAP.</div>
+    <div class="links"><span>Koleksi</span><span>Lensa</span><span>Tentang</span></div>
+    <div class="cta">Beli Sekarang</div>
+  </nav>
+
+  <main>
+    <div class="giant">
+      <div class="l1">Tatap</div>
+      <div class="l2">Tajam</div>
+    </div>
+
+    <button class="arrow prev" id="prev" aria-label="Sebelumnya">&#8592;</button>
+    <div class="stage">
+      <div class="glasses-wrap">
+        <svg class="glasses" id="glasses" viewBox="0 0 680 260" fill="none" aria-label="Kacamata">
+          <defs>
+            <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3a3f44"/>
+              <stop offset=".55" stop-color="#14171a"/>
+              <stop offset="1" stop-color="#050607"/>
+            </linearGradient>
+          </defs>
+          <!-- temples -->
+          <path d="M28 62 L4 44" stroke="var(--frame,#111)" stroke-width="13" stroke-linecap="round"/>
+          <path d="M652 62 L676 44" stroke="var(--frame,#111)" stroke-width="13" stroke-linecap="round"/>
+          <!-- left lens -->
+          <rect x="34" y="48" width="272" height="168" rx="58" fill="url(#lens)" stroke="var(--frame,#111)" stroke-width="15"/>
+          <!-- right lens -->
+          <rect x="374" y="48" width="272" height="168" rx="58" fill="url(#lens)" stroke="var(--frame,#111)" stroke-width="15"/>
+          <!-- bridge -->
+          <path d="M306 84 Q340 58 374 84" stroke="var(--frame,#111)" stroke-width="15" fill="none" stroke-linecap="round"/>
+          <!-- highlight streaks -->
+          <path d="M92 190 L196 74" stroke="#fff" stroke-opacity=".20" stroke-width="17" stroke-linecap="round"/>
+          <path d="M452 190 L556 74" stroke="#fff" stroke-opacity=".20" stroke-width="17" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <button class="arrow next" id="next" aria-label="Berikutnya">&#8594;</button>
+
+    <div class="tag">Frame 01 — 03<br>Geser untuk ganti gaya</div>
+  </main>
+
+  <div class="below">
+    <div class="frame-name"><b id="fname">Onyx</b> &nbsp;·&nbsp; <span id="fstyle">Full-rim hitam</span></div>
+    <div class="price" id="fprice">Rp 349.000</div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+<script>
+  const frames = [
+    { name:"Onyx",    style:"Full-rim hitam",   price:"Rp 349.000", frame:"#111111", tint:"#e9e9e7", sw:"#111111" },
+    { name:"Amber",   style:"Tortoise coklat",  price:"Rp 379.000", frame:"#7a3f16", tint:"#efe6da", sw:"#7a3f16" },
+    { name:"Kala",    style:"Metal perak",      price:"Rp 429.000", frame:"#8f979e", tint:"#e7ebee", sw:"#8f979e" },
+  ];
+  let idx = 0, busy = false;
+  const glasses = document.getElementById('glasses');
+  const dotsBox = document.getElementById('dots');
+  frames.forEach((f,i)=>{
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.innerHTML = '<i style="background:'+f.sw+'"></i>';
+    d.onclick = ()=> go(i, i>idx?1:-1);
+    dotsBox.appendChild(d);
+  });
+  function apply(){
+    const f = frames[idx];
+    document.documentElement.style.setProperty('--frame', f.frame);
+    document.body.style.background = f.tint;
+    document.getElementById('fname').textContent = f.name;
+    document.getElementById('fstyle').textContent = f.style;
+    document.getElementById('fprice').textContent = f.price;
+    document.querySelectorAll('.dot').forEach((d,i)=> d.classList.toggle('active', i===idx));
+    document.querySelector('.tag').innerHTML = 'Frame 0'+(idx+1)+' — 03<br>Geser untuk ganti gaya';
+  }
+  function go(n, dir){
+    if (busy || n===idx) return; busy = true;
+    glasses.style.setProperty('--dir', (dir>0?-70:70)+'px');
+    glasses.classList.add('blur');
+    setTimeout(()=>{
+      idx = (n+frames.length)%frames.length; apply();
+      glasses.style.setProperty('--dir', (dir>0?70:-70)+'px');
+      requestAnimationFrame(()=> requestAnimationFrame(()=>{
+        glasses.classList.remove('blur');
+        setTimeout(()=> busy=false, 200);
+      }));
+    }, 190);
+  }
+  document.getElementById('next').onclick = ()=> go(idx+1, 1);
+  document.getElementById('prev').onclick = ()=> go(idx-1, -1);
+  document.addEventListener('keydown', e=>{
+    if (e.key==='ArrowRight') go(idx+1,1);
+    if (e.key==='ArrowLeft') go(idx-1,-1);
+  });
+</script>
+</body>
+</html>
