@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAZRUL — Sphere Gallery Test</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    background:#000; color:#fff; overflow:hidden;
+    font-family:"Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .stage {
+    position:fixed; inset:0; perspective:1300px; cursor:grab;
+    touch-action:none; user-select:none; -webkit-user-select:none;
+  }
+  .stage.dragging { cursor:grabbing; }
+  .sphere {
+    position:absolute; left:50%; top:50%; width:0; height:0;
+    transform-style:preserve-3d; will-change:transform;
+  }
+  .card {
+    position:absolute; left:0; top:0; width:180px; height:120px;
+    margin:-60px 0 0 -90px;
+    transform-style:preserve-3d;
+    transition:transform 1.25s cubic-bezier(.22,1.36,.32,1);
+  }
+  .card .inner {
+    position:absolute; inset:0; border-radius:12px; overflow:hidden;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    box-shadow:0 10px 34px rgba(0,0,0,.55);
+    transition:transform .35s ease;
+  }
+  .card .inner.back { transform:rotateY(180deg); }
+  .card:hover .inner { transform:scale(1.13); }
+  .card:hover .inner.back { transform:rotateY(180deg) scale(1.13); }
+  .card .bar {
+    position:absolute; left:0; right:0; bottom:0; padding:7px 10px;
+    font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    background:linear-gradient(transparent, rgba(0,0,0,.72));
+    white-space:nowrap;
+  }
+  .core {
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    font-weight:800; letter-spacing:.42em; font-size:15px; color:#fff;
+    text-indent:.42em; pointer-events:none; z-index:5;
+    text-shadow:0 2px 22px rgba(0,0,0,.9);
+  }
+  .side {
+    position:absolute; top:50%; transform:translateY(-50%);
+    font-size:clamp(15px,1.6vw,22px); font-weight:600; letter-spacing:.04em;
+    opacity:0; transition:opacity 1s ease .95s; pointer-events:none; z-index:6;
+    text-shadow:0 2px 14px rgba(0,0,0,.85);
+  }
+  .side.left  { left:4.5vw; }
+  .side.right { right:4.5vw; color:#b9b9b9; font-weight:400; }
+  body.ready .side { opacity:1; }
+  .dock {
+    position:absolute; left:50%; bottom:34px; transform:translateX(-50%);
+    display:flex; align-items:center; gap:20px; z-index:6;
+    padding:13px 24px; border-radius:999px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    font-size:13px; letter-spacing:.12em;
+    opacity:0; transition:opacity 1s ease 1.15s;
+  }
+  body.ready .dock { opacity:1; }
+  .dock b { letter-spacing:.34em; }
+  .dock .pages { display:flex; gap:13px; color:#9a9a9a; }
+  .dock .pages span.on { color:#fff; font-weight:700; }
+  .hint {
+    position:absolute; left:50%; bottom:96px; transform:translateX(-50%);
+    font-size:11px; letter-spacing:.28em; color:#777; text-transform:uppercase;
+    opacity:0; transition:opacity 1s ease 1.4s; pointer-events:none; z-index:6;
+  }
+  body.ready .hint { opacity:1; }
+  @media (max-width:760px) {
+    .card { width:118px; height:80px; margin:-40px 0 0 -59px; }
+    .card .bar { font-size:9px; }
+    .side.right { display:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="sphere" id="sphere"></div>
+    <div class="core">FZ.ST</div>
+    <div class="side left">Fazrul</div>
+    <div class="side right">Web Developer &amp; Motion Designer</div>
+    <div class="hint">Drag untuk memutar</div>
+    <nav class="dock"><b>FZ.ST</b><span>Gallery</span><span class="pages"><span class="on">1</span><span>2</span><span>3</span></span></nav>
+  </div>
+
+<script>
+(function(){
+  var projects = [
+    ["Nightward","linear-gradient(135deg,#2b3a8f,#7a5cff)"],
+    ["Forma-BZ","linear-gradient(135deg,#0f766e,#5eead4)"],
+    ["ARUNIKA","linear-gradient(135deg,#b45309,#fbbf24)"],
+    ["LUMIÈRE","linear-gradient(135deg,#e7e5e4,#a8a29e)"],
+    ["SATU MEJA","linear-gradient(135deg,#7c2d12,#ea580c)"],
+    ["SALON RAPI","linear-gradient(135deg,#be185d,#f9a8d4)"],
+    ["Crynxpiee","linear-gradient(135deg,#155e75,#67e8f9)"],
+    ["Get Paid First","linear-gradient(135deg,#166534,#86efac)"],
+    ["AXON","linear-gradient(135deg,#111827,#4f46e5)"],
+    ["TATAP","linear-gradient(135deg,#f5f0e6,#d6c9a8)"],
+    ["Creator Hub","linear-gradient(135deg,#701a75,#e879f9)"],
+    ["SIP Teori","linear-gradient(135deg,#92400e,#fde68a)"],
+    ["KALA","linear-gradient(135deg,#1f2937,#9ca3af)"],
+    ["Rindu Café","linear-gradient(135deg,#78350f,#d97706)"],
+    ["Portofolio v2","linear-gradient(135deg,#312e81,#818cf8)"],
+    ["Shader Surface","linear-gradient(135deg,#0e7490,#22d3ee)"],
+    ["Bedah Skor","linear-gradient(135deg,#991b1b,#f87171)"],
+    ["Hybrid B&Z","linear-gradient(135deg,#f8fafc,#cbd5e1)"],
+    ["No-Show Shield","linear-gradient(135deg,#365314,#a3e635)"],
+    ["Jack Test","linear-gradient(135deg,#000000,#a3a3a3)"]
+  ];
+  var sphere = document.getElementById('sphere');
+  var stage  = document.getElementById('stage');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function radius(){
+    return Math.max(215, Math.min(window.innerWidth, window.innerHeight) * 0.345);
+  }
+
+  var N = projects.length, cards = [], faces = [], vecs = [];
+  var golden = Math.PI * (3 - Math.sqrt(5));
+  for (var i=0;i<N;i++){
+    var y = 1 - (i / (N-1)) * 2;
+    var r = Math.sqrt(1 - y*y);
+    var theta = golden * i;
+    var v = { x: Math.cos(theta)*r, y: y, z: Math.sin(theta)*r };
+    vecs.push(v);
+    var el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = '<div class="inner" style="background:' + projects[i][1] + '"><div class="bar">' + projects[i][0] + '</div></div>' +
+                   '<div class="inner back" style="background:' + projects[i][1] + '"><div class="bar">' + projects[i][0] + '</div></div>';
+    el.style.transform = 'translate3d(0,0,0) scale(.05)';
+    el.style.opacity = '0';
+    sphere.appendChild(el);
+    cards.push(el);
+    faces.push(el.querySelectorAll('.inner'));
+  }
+
+  function placeCards(){
+    var R = radius();
+    for (var i=0;i<N;i++){
+      var v = vecs[i];
+      var yaw = Math.atan2(v.x, v.z) * 180/Math.PI;
+      var pitch = -Math.asin(v.y) * 180/Math.PI;
+      cards[i].style.transform =
+        'rotateY(' + yaw + 'deg) rotateX(' + pitch + 'deg) translateZ(' + R + 'px)';
+      cards[i].style.opacity = '1';
+    }
+  }
+
+  var yawA = -18, tiltA = 8, velY = 0, velX = 0, dragging = false;
+  var lastX = 0, lastY = 0, lastT = 0;
+  var IDLE = reduceMotion ? 0 : 5.5; // deg per second
+
+  function frame(now){
+    var dt = Math.min(50, now - (frame.t || now)); frame.t = now;
+    if (!dragging){
+      yawA  += (IDLE + velY) * dt/1000;
+      tiltA += velX * dt/1000;
+      velY *= Math.pow(0.12, dt/1000); // momentum decay
+      velX *= Math.pow(0.12, dt/1000);
+      tiltA += (8 - tiltA) * 0.004;    // ease back to rest tilt
+    }
+    tiltA = Math.max(-55, Math.min(55, tiltA));
+    sphere.style.transform = 'rotateX(' + tiltA + 'deg) rotateY(' + yawA + 'deg)';
+    // depth dimming
+    var cy = Math.cos(yawA*Math.PI/180), sy = Math.sin(yawA*Math.PI/180);
+    var cx = Math.cos(tiltA*Math.PI/180), sx = Math.sin(tiltA*Math.PI/180);
+    for (var i=0;i<N;i++){
+      var v = vecs[i];
+      var z1 = -v.x*sy + v.z*cy;              // after yaw (z component)
+      var z2 = v.y*sx + z1*cx;                // after tilt
+      var b = 0.45 + 0.55 * ((z2 + 1) / 2);   // back dim, front bright
+      faces[i][0].style.filter = 'brightness(' + b.toFixed(2) + ')';
+      faces[i][1].style.filter = 'brightness(' + b.toFixed(2) + ')';
+    }
+    requestAnimationFrame(frame);
+  }
+
+  stage.addEventListener('pointerdown', function(e){
+    dragging = true; lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+    velY = 0; velX = 0; stage.classList.add('dragging');
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    var now = performance.now(), dt = Math.max(1, now - lastT);
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    yawA  += dx * 0.35;
+    tiltA -= dy * 0.25;
+    velY = (dx * 0.35) / dt * 1000;
+    velX = (-dy * 0.25) / dt * 1000;
+    lastX = e.clientX; lastY = e.clientY; lastT = now;
+  });
+  function endDrag(){ dragging = false; stage.classList.remove('dragging'); }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  window.addEventListener('resize', placeCards);
+
+  // intro burst
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      if (reduceMotion){
+        for (var i=0;i<N;i++){ cards[i].style.transition = 'none'; }
+      } else {
+        for (var j=0;j<N;j++){ cards[j].style.transitionDelay = (j*45) + 'ms'; }
+      }
+      placeCards();
+      document.body.classList.add('ready');
+      setTimeout(function(){
+        for (var k=0;k<N;k++){ cards[k].style.transitionDelay = '0ms'; }
+      }, 2200);
+    }, 120);
+  });
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
