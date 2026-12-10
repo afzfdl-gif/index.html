@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NARA Parfum Nusantara. Kenali tiga varian 50 ml: Senja, Hujan, dan Malam.">
+<title>NARA — Parfum Nusantara</title>
+<style>
+@property --page { syntax:"<color>"; inherits:true; initial-value:#f8eee0 }
+@property --tone { syntax:"<color>"; inherits:true; initial-value:#b4552d }
+@property --accent { syntax:"<color>"; inherits:true; initial-value:#833b22 }
+@property --halo { syntax:"<color>"; inherits:true; initial-value:#e9a364 }
+@property --halo-light { syntax:"<color>"; inherits:true; initial-value:#f9d9aa }
+
+:root {
+  --page:#f8eee0; --tone:#b4552d; --accent:#833b22; --halo:#e9a364; --halo-light:#f9d9aa;
+  --ink:#281b14; --muted:#654f43; --cream:#fff8ed; --line:#61402f36;
+  --serif:Georgia,"Times New Roman",serif; --sans:Arial,Helvetica,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+* { box-sizing:border-box }
+html { scroll-behavior:smooth; scroll-padding-top:94px }
+body { margin:0; color:var(--ink); background:#f8eee0; font:16px var(--serif) }
+body { background:var(--page); transition:--page .75s ease,--tone .75s ease,--accent .75s ease,--halo .75s ease,--halo-light .75s ease }
+body[data-variant="hujan"] { --page:#edf0e3; --tone:#5d7951; --accent:#3b593b; --halo:#9daf7f; --halo-light:#dbe5b9 }
+body[data-variant="malam"] { --page:#f0e8f1; --tone:#725286; --accent:#593b6e; --halo:#aa88b7; --halo-light:#e6c9e3 }
+a { color:inherit }
+button { font:inherit }
+p,h1,h2,h3 { margin:0 }
+svg { display:block; max-width:100% }
+:focus-visible { outline:2px solid var(--accent); outline-offset:5px }
+::selection { background:var(--halo-light); color:var(--ink) }
+.svg-library { position:absolute; pointer-events:none }
+.nav {
+  position:fixed; z-index:10; top:20px; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; justify-content:space-between; gap:29px; width:max-content; max-width:calc(100% - 26px);
+  border-radius:100px; padding:8px 9px 8px 22px; border:1px solid #fff9efde;
+  background:#fff7ebbd; backdrop-filter:blur(18px) saturate(1.22);
+  box-shadow:inset 0 1px 1px #fff9,0 8px 28px #38201218;
+}
+.nav a { text-decoration:none; white-space:nowrap; font:700 .63rem var(--sans); text-transform:uppercase; letter-spacing:.15em; transition:color .25s }
+.nav a:not(.nav-order):hover { color:var(--accent) }
+.nav .logo { font:700 1.27rem var(--serif); letter-spacing:.21em; margin-right:3px }
+.nav .nav-order,.buy { color:#fff6e9; background:#2e2019; border-radius:100px; transition:background .3s,transform .3s var(--ease),box-shadow .3s }
+.nav-order { padding:12px 16px }
+.nav-order,.buy { display:inline-flex; align-items:center; gap:6px }
+.order-arrow { width:10px; height:10px; flex:none }
+.nav .nav-order:hover,.buy:hover { background:var(--accent); transform:translateY(-2px); box-shadow:0 6px 14px #32190f24 }
+
+.hero { position:relative; isolation:isolate; display:grid; justify-items:center; padding:clamp(104px,12.7vh,127px) 24px 30px; overflow:clip }
+.hero-light {
+  position:absolute; z-index:-2; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 44% 47% at 50% 44%,var(--halo-light),transparent 95%),
+    radial-gradient(ellipse 73% 66% at 50% 53%,var(--halo),var(--page) 92%);
+}
+.hero-light::after {
+  position:absolute; inset:0; content:""; opacity:.16;
+  background:repeating-radial-gradient(circle at 30% 30%,#6f443a23 0 .45px,transparent .7px 3px);
+  background-size:5px 6px; mask-image:linear-gradient(transparent,#000 23%,#000 82%,transparent);
+}
+.hero-intro { text-align:center; position:relative; z-index:1 }
+.eyebrow,.kicker { color:var(--accent); font:700 .66rem/1.4 var(--sans); letter-spacing:.24em; text-transform:uppercase }
+.hero-intro .eyebrow { display:flex; justify-content:center; align-items:center; gap:12px }
+.hero-intro .eyebrow span { width:21px; height:1px; background:currentColor; opacity:.48 }
+.tagline { color:var(--muted); font-size:clamp(1rem,1.4vw,1.25rem); font-style:italic; margin-top:7px }
+.stage { position:relative; isolation:isolate; width:min(100%,1180px); height:clamp(445px,60vh,550px) }
+.wordmark {
+  position:absolute; z-index:-2; top:10%; left:50%; transform:translateX(-50%);
+  color:color-mix(in srgb,var(--accent) 78%,var(--ink));
+  opacity:.92; width:max-content; max-width:100%; white-space:nowrap;
+  font:400 clamp(6rem,24vw,23rem)/.92 var(--serif); letter-spacing:-.105em;
+  padding-right:.105em; user-select:none;
+}
+.outline { color:transparent; -webkit-text-stroke:clamp(1px,.14vw,2px) color-mix(in srgb,var(--accent) 76%,var(--ink)); }
+.orbit { position:absolute; z-index:-1; width:min(82%,830px); height:auto; top:48%; left:50%; transform:translate(-50%,-50%); color:var(--accent); opacity:.46; overflow:visible }
+.product { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:clamp(245px,23vw,312px); z-index:2; pointer-events:none }
+.product-shadow { position:absolute; left:8%; bottom:-1%; width:84%; height:7%; border-radius:50%; background:color-mix(in srgb,var(--accent) 70%,#22100b); opacity:.45; filter:blur(16px) }
+.bottle { position:relative; width:100%; filter:drop-shadow(16px 21px 16px #3822183b); animation:levitate 8s ease-in-out infinite; overflow:visible }
+.bottle stop { transition:stop-color .8s ease }
+.glass-light { stop-color:#ffd797 } .glass-mid { stop-color:#c97836 } .glass-deep { stop-color:var(--tone) } .glass-dark { stop-color:#582617 }
+[data-variant="hujan"] .glass-light { stop-color:#dce3a6 }
+[data-variant="hujan"] .glass-mid { stop-color:#8c9a5b }
+[data-variant="hujan"] .glass-deep { stop-color:#526844 }
+[data-variant="hujan"] .glass-dark { stop-color:#263e32 }
+[data-variant="malam"] .glass-light { stop-color:#e7c3d7 }
+[data-variant="malam"] .glass-mid { stop-color:#8f6999 }
+[data-variant="malam"] .glass-deep { stop-color:#604275 }
+[data-variant="malam"] .glass-dark { stop-color:#35213f }
+.note { --drift-x:0px; --drift-y:0px; position:absolute; z-index:3; display:grid; justify-items:center; width:clamp(108px,14vw,181px); transform:translate(var(--drift-x),var(--drift-y)); pointer-events:none }
+.note-top { left:17%; top:12% }
+.note-heart { right:13.5%; top:32% }
+.note-base { left:21%; bottom:7% }
+.note-art { width:100%; overflow:visible; filter:drop-shadow(9px 11px 8px #40271445); animation:levitate 7s ease-in-out infinite }
+.note-top .note-art { animation-delay:-2.8s }
+.note-heart .note-art { animation-delay:-4.4s }
+.note-base .note-art { animation-delay:-1.1s }
+.art { opacity:0; transform:scale(.94); transform-origin:center; transition:opacity .55s ease,transform .8s var(--ease) }
+.art.is-current { opacity:1; transform:none }
+@keyframes levitate { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-8px) } }
+.chip,.lasting { color:var(--muted); font:700 .62rem/1 var(--sans); letter-spacing:.15em; text-transform:uppercase; white-space:nowrap }
+.chip { position:relative; margin-top:-4px; padding:9px 12px; border-radius:40px; background:#fff8eced; border:1px solid #fff8ec; box-shadow:0 4px 14px #3c201f16; }
+.chip b { color:var(--accent); margin-left:6px; padding-left:7px; border-left:1px solid var(--line) }
+.lasting { position:absolute; right:16%; bottom:12%; color:var(--ink); padding:7px 0; border-bottom:1px solid var(--line) }
+.lasting strong { color:var(--accent) }
+
+.variant-panel { width:min(100%,1060px); scroll-margin-top:11px; display:grid; grid-template-columns:1.05fr 1.55fr auto; gap:22px; align-items:center; padding:20px 28px; border:1px solid #fff9edd9; border-radius:21px; background:#fff9efd6; box-shadow:0 13px 36px #57301916,inset 0 1px 0 #fff9; position:relative; z-index:4 }
+.variant-picker>.eyebrow { font-size:.6rem; letter-spacing:.19em; margin:0 0 6px }
+.dots { display:flex; align-items:center; gap:10px }
+.dot { min-height:48px; min-width:48px; display:grid; justify-items:center; place-content:center; gap:6px; color:var(--muted); background:none; border:none; border-radius:8px; padding:3px; cursor:pointer; font:700 .59rem var(--sans); text-transform:uppercase; letter-spacing:.075em }
+.dot span { display:block; width:21px; height:21px; background:var(--swatch); border-radius:50%; box-shadow:inset 0 1px 2px #ffeece91,0 3px 7px #32160e25; transition:transform .35s var(--ease),outline-color .3s; outline:1px solid transparent; outline-offset:3px }
+.dot:hover span { transform:scale(1.12) }
+.dot[aria-pressed="true"] { color:var(--ink) }
+.dot[aria-pressed="true"] span { outline-color:var(--ink) }
+.dot.senja { --swatch:linear-gradient(145deg,#f1b26d,#ab4b27) }
+.dot.hujan { --swatch:linear-gradient(145deg,#bac893,#4d6746) }
+.dot.malam { --swatch:linear-gradient(145deg,#c3a0ca,#624578) }
+.variant-info { border-left:1px solid var(--line); padding-left:23px; min-width:0 }
+.variant-info h2 { font-size:clamp(1.9rem,3vw,2.68rem); font-weight:400; line-height:.99; letter-spacing:-.04em; color:var(--accent) }
+.variant-info p { font-size:.94rem; font-style:italic; line-height:1.4; margin-top:6px; color:var(--muted) }
+.variant-order { text-align:right; min-width:max-content }
+.price { color:var(--ink); font-size:1.25rem; line-height:1.05; padding-bottom:9px }
+.price small { color:var(--muted); font:.72rem var(--sans) }
+.buy { display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:44px; padding:9px 15px; text-decoration:none; font:700 .65rem var(--sans); letter-spacing:.08em; text-transform:uppercase }
+
+.marquee { overflow:hidden; border-block:1px solid var(--line); padding:15px 0; color:var(--accent); background:#fff8ee6b }
+.marquee-track { display:flex; width:max-content; animation:marquee 31s linear infinite; font:700 .68rem var(--sans); letter-spacing:.25em; text-transform:uppercase; white-space:nowrap }
+.marquee-track span { display:block; padding-right:24px }
+@keyframes marquee { to { transform:translateX(-50%) } }
+.marquee:hover .marquee-track { animation-play-state:paused }
+.content-section { width:min(100% - 64px,1120px); margin:auto; padding:clamp(62px,8vw,116px) 0 }
+.content-section h2 { font-size:clamp(2.7rem,6vw,5rem); font-weight:400; line-height:.99; letter-spacing:-.062em; margin:13px 0 19px; text-wrap:balance }
+.content-section h2 em { color:var(--accent); font-weight:400 }
+.lead { color:var(--muted); font-size:clamp(1.05rem,2vw,1.23rem); line-height:1.6; max-width:560px }
+.bento { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:12px; margin-top:35px }
+.cell { isolation:isolate; position:relative; overflow:hidden; grid-column:span 3; display:flex; align-items:flex-end; min-height:187px; border-radius:15px; border:1px solid #81482a28; background:#fff9edaf; padding:22px; }
+.cell:nth-child(1),.cell:nth-child(5) { grid-column:span 6 }
+.cell:nth-child(4) { grid-column:span 6 }
+.cell:nth-child(1) { background:linear-gradient(125deg,#4f281d,#7d412a); color:#fff6e8 }
+.cell:nth-child(1) p { color:#f6dfcc }
+.cell:nth-child(2) { background:#faf4e4 }
+.cell:nth-child(3) { background:#efd5b9 }
+.cell:nth-child(4) { background:#e5e9d7 }
+.cell:nth-child(5) { background:#efe1e5 }
+.cell h3 { font-size:clamp(1.35rem,2.3vw,2.1rem); letter-spacing:-.045em; font-weight:400; line-height:1.06; margin-bottom:8px }
+.cell p { color:var(--muted); max-width:32ch; font-size:.96rem; line-height:1.47 }
+.cell::before { content:""; position:absolute; z-index:-1; width:140px; height:140px; top:-70px; right:-54px; border-radius:50%; opacity:.33; border:1px solid currentColor; box-shadow:0 0 0 10px #b47d5522,0 0 0 23px #9b633722,0 0 0 36px #82503719 }
+.cell svg { position:absolute; top:2px; right:10px; width:78px; opacity:.72; z-index:-1 }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:31px; border-block:1px solid var(--line) }
+.stats>div { padding:20px 14px 20px 0 }
+.stats>div + div { border-left:1px solid var(--line); padding-left:18px }
+.stats b { display:block; font-size:clamp(2.15rem,4.9vw,4.1rem); font-weight:400; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums }
+.stats i { display:block; color:var(--muted); margin-top:6px; font:700 .64rem/1.4 var(--sans); text-transform:uppercase; letter-spacing:.11em }
+#faq { padding-top:14px; display:grid; grid-template-columns:1fr 1.45fr; gap:36px }
+.faq details { border-bottom:1px solid var(--line); padding-inline:5px }
+.faq details:first-child { border-top:1px solid var(--line) }
+.faq summary { font-size:1.21rem; line-height:1.3; cursor:pointer; list-style:none; min-height:65px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 6px 12px 0 }
+.faq summary::-webkit-details-marker { display:none }
+.faq summary::after { content:""; color:var(--accent); width:11px; height:11px; flex:none; background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat }
+.faq details[open] summary::after { background-size:100% 1px,0 0 }
+.faq summary:hover { color:var(--accent) }
+.faq p { color:var(--muted); padding:0 30px 18px 0; line-height:1.6; max-width:53ch }
+footer { background:#2c1c17; color:#fbefdf; padding:clamp(32px,6vw,70px) 24px 0; text-align:center; overflow:hidden }
+footer p { color:#e8cdb6; line-height:1.65; font-size:.87rem }
+footer .big { font:400 clamp(5.5rem,23vw,22rem)/.7 var(--serif); letter-spacing:-.085em; padding-right:.085em; margin-top:-.02em; transform:translateY(30%); color:#58392d; user-select:none }
+.motion-ready .reveal { opacity:0; transform:translateY(18px); transition:opacity .78s var(--ease),transform .82s var(--ease) }
+.motion-ready .reveal.in,.motion-ready .reveal:focus-within { opacity:1; transform:none }
+
+@media(max-width:950px) {
+  .note-top { left:12% } .note-heart { right:8% } .note-base { left:15% }
+  .lasting { right:9% }
+  .wordmark { top:18% }
+  .cell { padding:17px }
+}
+@media(max-width:700px) {
+  .hero { padding-inline:16px }
+  .variant-panel { grid-template-columns:1fr 1fr; gap:14px; padding:15px 17px }
+  .variant-picker { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--line); padding-bottom:8px }
+  .variant-picker>.eyebrow { margin:0 }
+  .variant-info { border:0; padding:0 }
+  .content-section { width:calc(100% - 36px) }
+  .bento { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:24px }
+  .cell,.cell:nth-child(4) { grid-column:auto }
+  .cell:nth-child(1),.cell:nth-child(4),.cell:nth-child(5) { grid-column:span 2; min-height:145px }
+  #faq { grid-template-columns:1fr; gap:6px }
+}
+@media(max-width:520px) {
+  .nav { top:12px; gap:13px; padding:5px 6px 5px 12px }
+  .nav a { font-size:.57rem; letter-spacing:.075em }
+  .nav .logo { font-size:.97rem; letter-spacing:.13em; margin:0 }
+  .nav .nav-order { padding:12px 10px }
+  .hero { padding-top:83px; padding-bottom:20px }
+  .hero-light { background:radial-gradient(ellipse 78% 37% at 50% 40%,var(--halo-light),transparent 100%),radial-gradient(ellipse 130% 52% at 50% 45%,var(--halo),var(--page) 94%) }
+  .stage { height:clamp(395px,52svh,451px) }
+  .wordmark { top:12%; font-size:clamp(5.35rem,26.1vw,8.5rem) }
+  .orbit { width:100%; top:46% }
+  .product { width:clamp(161px,47vw,214px); top:48% }
+  .product-shadow { filter:blur(10px) }
+  .bottle { filter:drop-shadow(10px 16px 10px #38221839) }
+  .note { width:clamp(74px,23vw,105px) }
+  .note-top { left:1%; top:22% }
+  .note-heart { right:0; top:36% }
+  .note-base { left:4%; bottom:12% }
+  .note-art { filter:drop-shadow(4px 5px 5px #40271440) }
+  .chip { display:grid; justify-items:center; gap:4px; padding:5px 9px; font-size:.51rem; letter-spacing:.08em; margin-top:0 }
+  .chip b { border:0; margin:0; padding:0 }
+  .lasting { right:2%; bottom:13%; font-size:.52rem; letter-spacing:.055em }
+  .variant-panel { padding:11px 12px 14px; gap:12px 8px; border-radius:15px }
+  .dots { gap:6px }
+  .variant-info p { font-size:.83rem }
+  .variant-order { min-width:0 }
+  .price { font-size:1.05rem }
+  .buy { font-size:.56rem; padding-inline:9px; letter-spacing:.025em; white-space:nowrap }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .stats>div:nth-child(3) { border-left:0; padding-left:0 }
+  .stats>div:nth-child(n+3) { border-top:1px solid var(--line) }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important }
+  .motion-ready .reveal { opacity:1; transform:none }
+}
+
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+</style>
+</head>
+<body data-variant="senja">
+<svg class="svg-library" aria-hidden="true" width="0" height="0">
+  <defs>
+    <linearGradient id="rind" x1=".04" y1="0" x2=".82" y2="1"><stop stop-color="#b4a346"/><stop offset=".48" stop-color="#76762e"/><stop offset="1" stop-color="#333818"/></linearGradient>
+    <radialGradient id="pulp" cx=".33" cy=".27" r=".77"><stop stop-color="#ffe9a2"/><stop offset=".52" stop-color="#e9b85c"/><stop offset="1" stop-color="#b5772e"/></radialGradient>
+    <linearGradient id="leaf-color" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5a561"/><stop offset=".44" stop-color="#596735"/><stop offset="1" stop-color="#303d25"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2=".82" y2=".92"><stop stop-color="#f0d5a4"/><stop offset=".42" stop-color="#c69a66"/><stop offset="1" stop-color="#74472c"/></linearGradient>
+    <linearGradient id="wood-side" x1="0" y1="0" x2="1" y2=".65"><stop stop-color="#b07b4d"/><stop offset="1" stop-color="#55301e"/></linearGradient>
+    <linearGradient id="petal-cream" x1="0" y1="0" x2=".72" y2="1"><stop stop-color="#fffff2"/><stop offset=".49" stop-color="#f6e8c9"/><stop offset="1" stop-color="#c5a77d"/></linearGradient>
+    <linearGradient id="petal-purple" x1="0" y1="0" x2=".72" y2="1"><stop stop-color="#f5e3df"/><stop offset=".49" stop-color="#debed3"/><stop offset="1" stop-color="#967590"/></linearGradient>
+    <radialGradient id="bean" cx=".28" cy=".23" r=".76"><stop stop-color="#a56f56"/><stop offset=".45" stop-color="#673c31"/><stop offset="1" stop-color="#302024"/></radialGradient>
+    <pattern id="citrus-grain" width="8" height="7" patternUnits="userSpaceOnUse"><ellipse cx="1.4" cy="2" rx=".9" ry=".52" fill="#ffefbd" opacity=".54"/><ellipse cx="5" cy="5.8" rx="1.15" ry=".6" fill="#a9732c" opacity=".25"/><ellipse cx="7" cy="1.9" rx=".5" ry=".7" fill="#fff6d0" opacity=".58"/></pattern>
+    <g id="small-leaf">
+      <path d="M0 0C12-17 31-19 43-15 36-1 17 7 0 0Z" fill="url(#leaf-color)"/>
+      <path d="M1 0q15-8 37-14M11-5l9-9m-2 7 12 1m-4-5 5-5" fill="none" stroke="#d5cc89" stroke-opacity=".58" stroke-width=".6"/>
+    </g>
+    <g id="bergamot">
+      <use href="#small-leaf" transform="translate(99 55) rotate(-42) scale(1.16)"/>
+      <use href="#small-leaf" transform="translate(106 61) rotate(-5) scale(1.02)"/>
+      <g transform="rotate(18 77 72)">
+        <path d="M15 71C17 106 41 122 75 123C109 125 136 107 143 80L140 69Z" fill="url(#rind)" stroke="#626027" stroke-width="1.1"/>
+        <path d="M18 83Q54 131 127 105" fill="none" stroke="#c3a554" stroke-opacity=".55" stroke-width="1.3"/>
+        <path d="M15 71Q25 28 76 25Q128 25 141 65Q145 83 118 95Q82 113 36 95Q17 85 15 71Z" fill="#e9cf8e" stroke="#796b32" stroke-width="2.3"/>
+        <path d="M21 70Q33 35 76 32Q116 31 134 65Q140 80 114 89Q80 105 39 89Q23 82 21 70Z" fill="url(#pulp)"/>
+        <path d="M21 70Q33 35 76 32Q116 31 134 65Q140 80 114 89Q80 105 39 89Q23 82 21 70Z" fill="url(#citrus-grain)"/>
+        <path d="M78 68 34 47m44 21L59 35m19 33 9-35m-9 35 35-25m-35 25 56-3M78 68l41 20M78 68l12 28M78 68 60 96m18-28L37 88m41-20L22 70" fill="none" stroke="#ffe5a6" stroke-width="1.7"/>
+        <path d="M68 65q10-7 19 4-8 8-18 2z" fill="#fff0ba"/>
+      </g>
+    </g>
+    <path id="petal" d="M0 3C-6-2-18-13-18-30-18-43-7-56 2-55 13-55 22-40 18-25 16-12 8-2 0 3Z"/>
+    <g id="flower">
+      <g stroke="#b99b78" stroke-opacity=".5" stroke-width=".6">
+        <use href="#petal"/><use href="#petal" transform="rotate(72) scale(.92 1.06)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216) scale(.96 .96)"/><use href="#petal" transform="rotate(288) scale(.98 1.04)"/>
+      </g>
+      <circle r="8" fill="#ddaf5e"/>
+      <path d="M0 0l-2-8m2 8 6-5m-6 5 5 6m-5-6-6 5m6-5-7-2" stroke="#ffe6a7" stroke-width="2.7" stroke-linecap="round"/>
+      <circle r="2.5" fill="#a5743c"/>
+    </g>
+    <g id="melati">
+      <use href="#small-leaf" transform="translate(75 73) rotate(23) scale(1.4)"/>
+      <use href="#small-leaf" transform="translate(74 67) rotate(177) scale(1.25)"/>
+      <use href="#flower" transform="translate(108 76) rotate(38) scale(.61 .65)" fill="url(#petal-cream)"/>
+      <use href="#flower" transform="translate(66 63) rotate(10) scale(.88)" fill="url(#petal-cream)"/>
+    </g>
+    <g id="wood-chip">
+      <path d="M17 46 32 43 115 15 143 27 139 43 127 48 41 97 14 84 12 63Z" fill="url(#wood-side)" stroke="#65432d" stroke-width="1.1"/>
+      <path d="M17 46 32 43 50 33 115 15 130 19 143 27 124 32 116 41 97 46 45 73 24 66Z" fill="url(#wood)" stroke="#9a7248" stroke-width=".7"/>
+      <path d="M24 51q30-11 57-21t41-9M28 58q26-8 47-18t45-14M33 64q27-9 57-23t40-14M47 63q16-4 31-13M40 76l82-33M38 85l43-24m-43 29 68-39" fill="none" stroke="#6b442b" stroke-opacity=".69" stroke-width="1.2"/>
+      <path d="M24 55q29-9 43-16m-27 23q22-7 45-18m-47 24q49-19 72-33M19 64l13 10-10 11" fill="none" stroke="#f9dfa8" stroke-opacity=".57" stroke-width="1.1"/>
+      <path d="M61 49q12-9 22-9-11 6-22 9zM98 34l12-5-5 4z" fill="#795038"/>
+    </g>
+    <g id="kayu">
+      <use href="#wood-chip" transform="translate(24 35) rotate(15 70 45) scale(.8)"/>
+      <use href="#wood-chip" transform="translate(-5 12) rotate(-6 80 60)"/>
+    </g>
+    <g id="pandan">
+      <path d="M52 111Q70 58 133 15Q113 62 76 106Z" fill="url(#leaf-color)"/>
+      <path d="M60 109Q59 54 88 10Q97 57 73 111Z" fill="url(#leaf-color)" stroke="#a3a568"/>
+      <path d="M62 113Q26 85 15 31Q52 53 75 105Z" fill="url(#leaf-color)"/>
+      <path d="M55 108Q83 80 151 75Q120 111 55 114Z" fill="url(#leaf-color)" stroke="#828d56"/>
+      <path d="M65 109Q80 51 88 17M64 106Q42 66 20 39m45 68q27-47 62-84m-60 87q40-14 78-32" fill="none" stroke="#c3bb79" stroke-width="1.2"/>
+    </g>
+    <g id="vetiver">
+      <path d="M78 65Q66 27 75 8M80 70Q90 23 116 16M78 66Q62 30 36 24M77 63Q82 39 98 31M77 65Q85 29 99 8M77 68Q61 48 47 44" fill="none" stroke="#6f824a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M75 61Q69 90 48 122M78 60q3 26-7 65m9-64q11 25 12 63M84 63q14 19 25 50M72 62Q60 93 38 111m45-48q13 33 12 58m-19-16-16 14m30-22 14 17m-48-15-18 10m49-9-3 14m-19-11 3 13m29-26 20 16M72 77l-28 27" fill="none" stroke="#926443" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M66 66q14 6 24-2" fill="none" stroke="#c2a06a" stroke-width="5"/>
+    </g>
+    <radialGradient id="moss"><stop stop-color="#a3ae6c"/><stop offset=".59" stop-color="#6c8248"/><stop offset="1" stop-color="#354731"/></radialGradient>
+    <g id="lumut">
+      <path d="M23 98Q52 62 110 77l29 15-14 20-53 12-44-9Z" fill="url(#wood-side)"/>
+      <g fill="url(#moss)" stroke="#54613c" stroke-width="1.2">
+        <path d="M25 97q-8-13 6-17-7-16 11-16 0-18 19-17 7-19 25-11 18-7 26 11 20-4 23 15 15 6 7 20 7 18-12 19-15 14-39 7-34 14-66-11Z"/>
+        <circle cx="43" cy="81" r="13"/><circle cx="64" cy="63" r="17"/><circle cx="89" cy="52" r="13"/><circle cx="105" cy="72" r="18"/><circle cx="122" cy="86" r="14"/><circle cx="78" cy="91" r="19"/><circle cx="48" cy="99" r="12"/>
+      </g>
+      <path d="M34 78l3 2m7-10 5-2m6 12 4-3m12-19 4 3m0 11 6-4m-1-20 3 2m16 9 6 2m-9 11 5 3m8-4 5 4m7 8 4 1m-13 10-4 2m-18-9 4 4m-24 5 5 1m-24-3 3-3m-18 7 3 1m105-23 4 4" stroke="#b7b67c" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <g id="coffee-bean">
+      <path d="M-23-3C-22-20-8-29 6-25 22-22 27-9 23 6 19 23 4 31-9 25-19 21-25 9-23-3Z" fill="url(#bean)" stroke="#382020" stroke-width="1.3"/>
+      <path d="M7-25C-13-10 9-6-2 6s-12 15-8 18" fill="none" stroke="#2b191b" stroke-width="3.4"/>
+      <path d="M9-23C-8-10 13-6 1 7s-12 15-8 17M-17 3q-2-12 6-19" fill="none" stroke="#cf977a" stroke-opacity=".64" stroke-width="1.2"/>
+    </g>
+    <g id="kopi">
+      <use href="#small-leaf" transform="translate(78 60) rotate(-38) scale(1.3)"/>
+      <use href="#coffee-bean" transform="translate(53 64) rotate(38) scale(1.03)"/>
+      <use href="#coffee-bean" transform="translate(105 71) rotate(-26) scale(.94)"/>
+      <use href="#coffee-bean" transform="translate(76 100) rotate(62) scale(.71)"/>
+    </g>
+    <g id="vanila">
+      <path d="M27 108Q71 114 134 26M35 108Q91 92 143 48" fill="none" stroke="#432931" stroke-width="8" stroke-linecap="round"/>
+      <path d="M30 106Q77 108 134 26M38 106Q92 89 143 48" fill="none" stroke="#a57c87" stroke-width="1.2" stroke-linecap="round"/>
+      <use href="#flower" transform="translate(80 64) rotate(-12) scale(.85 .68)" fill="url(#petal-purple)"/>
+    </g>
+    <g id="oud">
+      <g transform="rotate(9 78 67)">
+        <path d="M20 84 38 60 49 62 133 22l-9 25 13-3-23 22 7 6-28 16-46 25-23-4Z" fill="#493039" stroke="#382330"/>
+        <path d="m20 84 18-24 11 2 84-40-24 24 4 8-26 15-28 16-25 8Z" fill="url(#wood)" opacity=".79"/>
+        <path d="M27 83q29-16 84-47M33 86q23-13 62-30M40 87l61-33m-62 29 23-16m-14 29 61-33M28 103l27-9m-5 12l52-29m-32 12 43-22" stroke="#2f2026" fill="none" stroke-width="1.5" stroke-opacity=".8"/>
+        <path d="M28 80l27-15m-5 17 41-22m-26 9 52-34M39 94l36-14" stroke="#f0cda1" fill="none" stroke-width=".82" stroke-opacity=".73"/>
+      </g>
+      <path d="m78 104 34-28 24-7-11 21-35 21Z" fill="#6e4c52" stroke="#3f2c36"/>
+      <path d="m84 102 43-27-19 17-16 11z" fill="#be9278"/>
+    </g>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Navigasi utama">
+  <a class="logo" href="#hero" aria-label="NARA, kembali ke atas">NARA</a>
+  <a href="#varian">Varian</a>
+  <a href="#bahan">Bahan</a>
+  <a href="#faq">FAQ</a>
+  <a class="nav-order" data-order href="https://wa.me/6282117488321?text=Halo%2C%20saya%20ingin%20pesan%20parfum%20NARA%20Senja%2050%20ml." target="_blank" rel="noopener">Pesan <svg class="order-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9 3M3.5 3H9v5.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</nav>
+
+<main id="konten">
+<header class="hero" id="hero">
+  <div class="hero-light" aria-hidden="true"></div>
+  <div class="hero-intro">
+    <p class="eyebrow"><span></span> Parfum Nusantara <span></span></p>
+    <p class="tagline">Wangi tanah air, dibotolkan pelan-pelan.</p>
+  </div>
+  <div class="stage">
+    <h1 class="wordmark" aria-label="NARA"><span aria-hidden="true">N<span class="outline">A</span>RA</span></h1>
+    <svg class="orbit" viewBox="0 0 840 440" aria-hidden="true">
+      <ellipse cx="420" cy="220" rx="392" ry="133" transform="rotate(-19 420 220)" fill="none" stroke="currentColor" stroke-dasharray="2 6"/>
+      <ellipse cx="420" cy="220" rx="333" ry="145" transform="rotate(17 420 220)" fill="none" stroke="currentColor" opacity=".48"/>
+      <g fill="currentColor"><circle cx="64" cy="191" r="3"/><circle cx="740" cy="137" r="2.5"/><circle cx="696" cy="334" r="3"/><circle cx="224" cy="349" r="2"/><path d="M145 103l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM680 199l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+    </svg>
+    <div class="product">
+      <div class="product-shadow"></div>
+      <svg class="bottle" viewBox="0 0 260 405" role="img" aria-labelledby="bottle-title">
+        <title id="bottle-title">Botol parfum NARA Senja</title>
+        <defs>
+          <linearGradient id="cap"><stop stop-color="#14110f"/><stop offset=".15" stop-color="#493a2e"/><stop offset=".33" stop-color="#28211c"/><stop offset=".73" stop-color="#191513"/><stop offset=".9" stop-color="#251e1a"/><stop offset="1" stop-color="#0f0d0d"/></linearGradient>
+          <linearGradient id="capTop" x2="0" y2="1"><stop stop-color="#615043"/><stop offset="1" stop-color="#211a16"/></linearGradient>
+          <pattern id="flutes" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M.8 0v6" stroke="#080605" stroke-opacity=".36"/><path d="M2 0v6" stroke="#fbe6c8" stroke-opacity=".13" stroke-width=".6"/></pattern>
+          <linearGradient id="neck"><stop stop-color="#77512b"/><stop offset=".2" stop-color="#f5d99b"/><stop offset=".38" stop-color="#ae783c"/><stop offset=".59" stop-color="#d3a15a"/><stop offset=".87" stop-color="#523018"/><stop offset="1" stop-color="#a3733e"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1=".22" x2="1" y2=".78"><stop class="glass-dark"/><stop offset=".055" stop-color="#fff2d4"/><stop offset=".115" class="glass-deep"/><stop offset=".24" class="glass-light"/><stop offset=".52" class="glass-mid"/><stop offset=".79" class="glass-deep"/><stop offset=".91" class="glass-dark"/><stop offset=".968" class="glass-light"/><stop offset="1" class="glass-dark"/></linearGradient>
+          <linearGradient id="liquid" x1=".1" y1="0" x2=".86" y2="1"><stop class="glass-light"/><stop offset=".36" class="glass-mid"/><stop offset=".72" class="glass-deep"/><stop offset="1" class="glass-dark"/></linearGradient>
+          <linearGradient id="glassBottom" x2="0" y2="1"><stop class="glass-dark"/><stop offset=".25" class="glass-deep"/><stop offset=".52" stop-color="#ffe8bd" stop-opacity=".78"/><stop offset=".72" class="glass-mid"/><stop offset="1" class="glass-dark"/></linearGradient>
+          <linearGradient id="reflection" x2="1" y2="0"><stop stop-color="#fff7e8" stop-opacity=".79"/><stop offset=".53" stop-color="#ffedce" stop-opacity=".3"/><stop offset="1" stop-color="#fff7e8" stop-opacity="0"/></linearGradient>
+          <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaef"/><stop offset=".55" stop-color="#f6ead5"/><stop offset="1" stop-color="#e7d1ad"/></linearGradient>
+          <linearGradient id="paperEdge" x2="0" y2="1"><stop stop-color="#fff3d9"/><stop offset="1" stop-color="#ac8756"/></linearGradient>
+          <pattern id="paper-fiber" width="5" height="7" patternUnits="userSpaceOnUse"><path d="M0 .5h1m2 3h1m-3 3h1" stroke="#85603e" stroke-opacity=".16" stroke-width=".42"/></pattern>
+          <path id="flacon" d="M23 136Q24 116 57 107L94 98Q101 96 103 87H157Q159 96 166 98L203 107Q236 116 237 136V350Q237 377 212 380H48Q23 377 23 350Z"/>
+          <clipPath id="flacon-clip"><use href="#flacon"/></clipPath>
+        </defs>
+        <path d="M90 78h80l-3 18q-37 11-74 0z" fill="url(#neck)" stroke="#745130"/>
+        <path d="M92 84h76m-74 9q36 7 72 0" fill="none" stroke="#fee6ac" stroke-opacity=".63"/>
+        <use href="#flacon" fill="url(#glass)" stroke="#3a2119" stroke-opacity=".74" stroke-width="1.6"/>
+        <g clip-path="url(#flacon-clip)">
+          <path d="M40 141Q56 137 80 139Q130 143 181 138Q207 136 220 141V343Q219 361 203 362H57Q41 361 40 343Z" fill="url(#liquid)"/>
+          <path d="M42 141Q65 138 80 140Q130 144 181 139Q202 137 219 141" fill="none" stroke="#fff0c7" stroke-opacity=".64" stroke-width="1.5"/>
+          <path d="M125 103q5 64 3 122t13 120" fill="none" stroke="#ffeece" stroke-opacity=".27" stroke-width="4"/>
+          <path d="M43 124Q65 112 101 106L98 115Q69 121 52 130V344Q52 359 60 365L44 356Q37 349 37 331V142Q37 131 43 124Z" fill="url(#reflection)"/>
+          <path d="M211 124Q224 131 225 144V345Q224 357 211 363L214 352V144Z" fill="#ffefcc" fill-opacity=".24"/>
+          <path d="M25 349Q33 366 58 368H202Q227 366 236 348V382H25Z" fill="url(#glassBottom)"/>
+          <path d="M33 359Q44 368 61 368h138q19 0 29-10M39 370q8 4 20 4h143q11 0 19-4" fill="none" stroke="#fff1d2" stroke-opacity=".58" stroke-width="1.3"/>
+          <path d="M32 145v193m197-192v197M59 112l35-8m72 0 32 8" fill="none" stroke="#fff9e6" stroke-opacity=".59" stroke-width="1.5"/>
+          <path d="M25 150v184m210-181v184" fill="none" stroke="#1e110e" stroke-opacity=".55" stroke-width="1.5"/>
+          <path d="M68 149l28-2-30 194H54z" fill="#ffe6b6" opacity=".095"/>
+        </g>
+        <use href="#flacon" fill="none" stroke="#fff0cf" stroke-opacity=".49" transform="translate(5 5) scale(.962 .978)"/>
+        <rect x="63" y="171" width="135" height="155" rx="3" fill="#32170c" opacity=".37"/>
+        <rect x="62" y="169" width="135" height="155" rx="3" fill="url(#paper)" stroke="url(#paperEdge)"/>
+        <rect x="63" y="170" width="133" height="153" rx="3" fill="url(#paper-fiber)"/>
+        <rect x="68" y="175" width="123" height="143" rx="1" fill="none" stroke="#a48963" stroke-opacity=".63" stroke-width=".6"/>
+        <g fill="#312418" text-anchor="middle">
+          <path d="M130 190l3 6-3 6-3-6z" fill="none" stroke="#8d7150" stroke-width=".8"/>
+          <text x="131" y="230" font-family="Georgia,serif" font-size="31" letter-spacing="3">NARA</text>
+          <path d="M106 245h48" stroke="#9d8059" stroke-width=".65"/>
+          <text class="label-label" x="130" y="265" font-family="Arial,sans-serif" font-size="10" letter-spacing="3">SENJA</text>
+          <text x="130" y="297" font-family="Arial,sans-serif" font-size="6" letter-spacing="1.15">PARFUM NUSANTARA</text>
+          <text x="130" y="308" font-family="Arial,sans-serif" font-size="6" letter-spacing="1">50 ML</text>
+        </g>
+        <path d="M89 23q41-9 82 0v55q-41 9-82 0z" fill="url(#cap)" stroke="#211813"/>
+        <path d="M90 25q40 7 80 0v52q-40 9-80 0z" fill="url(#flutes)"/>
+        <ellipse cx="130" cy="23" rx="41" ry="7" fill="url(#capTop)" stroke="#756253" stroke-width=".85"/>
+        <path d="M91 75q39 8 78 0" fill="none" stroke="#c5a47c" stroke-opacity=".57"/>
+      </svg>
+    </div>
+    <!-- Ketiga ilustrasi di tiap posisi mengikuti varian yang aktif. -->
+    <div class="note note-top" data-depth="16">
+      <svg viewBox="0 0 160 135" class="note-art" aria-hidden="true"><use href="#bergamot" class="art is-current"/><use href="#pandan" class="art"/><use href="#kopi" class="art"/></svg>
+      <p class="chip">Top <b id="n1">Bergamot</b></p>
+    </div>
+    <div class="note note-heart" data-depth="-22">
+      <svg viewBox="0 0 160 135" class="note-art" aria-hidden="true"><use href="#melati" class="art is-current"/><use href="#vetiver" class="art"/><use href="#vanila" class="art"/></svg>
+      <p class="chip">Heart <b id="n2">Melati</b></p>
+    </div>
+    <div class="note note-base" data-depth="12">
+      <svg viewBox="0 0 160 135" class="note-art" aria-hidden="true"><use href="#kayu" class="art is-current"/><use href="#lumut" class="art"/><use href="#oud" class="art"/></svg>
+      <p class="chip">Base <b id="n3">Cendana</b></p>
+    </div>
+    <p class="lasting"><strong>12 jam</strong> · Tahan lama</p>
+  </div>
+
+  <section class="variant-panel" id="varian" aria-label="Pilihan varian parfum">
+    <div class="variant-picker">
+      <p class="eyebrow">Pilih varian</p>
+      <div class="dots" role="group" aria-label="Varian parfum">
+        <button class="dot senja" type="button" aria-pressed="true" aria-label="Pilih varian Senja"><span></span>Senja</button>
+        <button class="dot hujan" type="button" aria-pressed="false" aria-label="Pilih varian Hujan"><span></span>Hujan</button>
+        <button class="dot malam" type="button" aria-pressed="false" aria-label="Pilih varian Malam"><span></span>Malam</button>
+      </div>
+    </div>
+    <div class="variant-info" aria-live="polite" aria-atomic="true">
+      <h2 id="vname">Senja</h2>
+      <p id="vnotes">Bergamot, melati, cendana — hangat seperti jam lima sore.</p>
+      <span id="price-announcement" class="visually-hidden">Rp189.000, 50 ml</span>
+    </div>
+    <div class="variant-order">
+      <p class="price" id="vprice"><span id="price-value">Rp189.000</span> <small>· 50 ml</small></p>
+      <a class="buy" data-order href="https://wa.me/6282117488321?text=Halo%2C%20saya%20ingin%20pesan%20parfum%20NARA%20Senja%2050%20ml." target="_blank" rel="noopener">Pesan via WhatsApp <svg class="order-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9 3M3.5 3H9v5.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Senja　✦　Hujan　✦　Malam　✦　Bahan alami　✦　Batch kecil　✦　Isi ulang　✦　Senja　✦　Hujan　✦　Malam　✦　Bahan alami　✦　Batch kecil　✦　Isi ulang　✦　Senja　✦　Hujan　✦　Malam　✦　Bahan alami　✦　Batch kecil　✦　Isi ulang　✦　</span><span>Senja　✦　Hujan　✦　Malam　✦　Bahan alami　✦　Batch kecil　✦　Isi ulang　✦　Senja　✦　Hujan　✦　Malam　✦　Bahan alami　✦　Batch kecil　✦　Isi ulang　✦　Senja　✦　Hujan　✦　Malam　✦　Bahan alami　✦　Batch kecil　✦　Isi ulang　✦　</span></div></div>
+
+<section class="content-section" id="bahan" aria-labelledby="bahan-title">
+  <div class="kicker reveal">Bahan</div>
+  <h2 class="reveal" id="bahan-title">Diramu dari <em>yang tumbuh</em> di sini.</h2>
+  <p class="lead reveal">Minyak atsiri dari petani mitra di Jawa, Bali, dan Maluku. Tanpa pewarna sintetis, tanpa uji hewan, konsentrasi parfum 22%.</p>
+  <div class="bento">
+    <div class="cell reveal"><div><h3>Cengkeh &amp; pala Maluku</h3><p>Rempah dipetik tangan, disuling uap dalam 48 jam agar aromanya tidak hilang di jalan.</p></div></div>
+    <div class="cell reveal"><svg viewBox="0 0 160 135" aria-hidden="true"><use href="#melati"/></svg><div><h3>Melati Gambir</h3><p>Dipanen sebelum matahari naik, saat wanginya paling pekat.</p></div></div>
+    <div class="cell reveal"><svg viewBox="0 0 160 135" aria-hidden="true"><use href="#kayu"/></svg><div><h3>Cendana NTT</h3><p>Kayu dari hutan rakyat bersertifikat, ditebang bergilir.</p></div></div>
+    <div class="cell reveal"><div><h3>Botol kaca isi ulang</h3><p>Refill seumur hidup diskon 30% di studio kami.</p></div></div>
+    <div class="cell reveal"><div><h3>Batch kecil, nomor seri tangan</h3><p>Setiap botol ditulis tangan nomor batch-nya. Habis berarti menunggu panen berikutnya.</p></div></div>
+  </div>
+  <div class="stats reveal">
+    <div><b><span data-count="22">22</span>%</b><i>Konsentrasi parfum</i></div>
+    <div><b><span data-count="12">12</span></b><i>Jam ketahanan</i></div>
+    <div><b><span data-count="340">340</span></b><i>Petani mitra</i></div>
+    <div><b><span data-count="98">98</span>%</b><i>Bahan alami</i></div>
+  </div>
+</section>
+
+<section class="content-section" id="faq" aria-labelledby="faq-title">
+  <div>
+  <div class="kicker reveal">FAQ</div>
+  <h2 class="reveal" id="faq-title">Sering ditanya.</h2>
+  </div>
+  <div class="faq">
+    <details class="reveal"><summary>Cocok untuk kulit sensitif?</summary><p>Formula kami lolos uji dermatologi dan bebas ftalat. Tetap semprot dulu di pergelangan tangan untuk tes 24 jam.</p></details>
+    <details class="reveal"><summary>Bisa kirim luar kota?</summary><p>Bisa, ke seluruh Indonesia dengan kemasan kayu anti-banting. Gratis ongkir untuk pembelian 2 botol.</p></details>
+    <details class="reveal"><summary>Garansi kalau tidak cocok?</summary><p>14 hari tukar varian, botol belum terpakai lebih dari 5 semprotan.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>NARA — halaman demo konsep brand parfum.<br>Halaman demo oleh B&amp;Z Web Studio</p>
+  <div class="big" aria-hidden="true">NARA</div>
+</footer>
+
+<script>
+const variants = [
+  {
+    id: 'senja', name: 'Senja', price: 'Rp189.000',
+    description: 'Bergamot, melati, cendana — hangat seperti jam lima sore.',
+    notes: ['Bergamot', 'Melati', 'Cendana']
+  },
+  {
+    id: 'hujan', name: 'Hujan', price: 'Rp179.000',
+    description: 'Daun pandan, vetiver, tanah basah — segar setelah gerimis.',
+    notes: ['Pandan', 'Vetiver', 'Lumut']
+  },
+  {
+    id: 'malam', name: 'Malam', price: 'Rp219.000',
+    description: 'Kopi arabika, vanila, oud — pekat untuk malam panjang.',
+    notes: ['Kopi', 'Vanila', 'Oud']
+  }
+];
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const dots = [...document.querySelectorAll('.dot')];
+const notes = [...document.querySelectorAll('.note')];
+const noteLabels = notes.map(note => note.querySelector('.chip b'));
+const noteArt = notes.map(note => [...note.querySelectorAll('.art')]);
+const animatedText = [...document.querySelectorAll('.variant-info, .price, .label-label, .chip b')];
+const orderLinks = document.querySelectorAll('[data-order]');
+let activeVariant = 0;
+
+function selectVariant(index) {
+  if (index === activeVariant) return;
+  activeVariant = index;
+  const variant = variants[index];
+  document.body.dataset.variant = variant.id;
+  dots.forEach((dot, position) => dot.setAttribute('aria-pressed', String(position === index)));
+  document.querySelector('#vname').textContent = variant.name;
+  document.querySelector('#vnotes').textContent = variant.description;
+  document.querySelector('#price-value').textContent = variant.price;
+  document.querySelector('#price-announcement').textContent = variant.price + ', 50 ml';
+  document.querySelector('#bottle-title').textContent = 'Botol parfum NARA ' + variant.name;
+  document.querySelector('.label-label').textContent = variant.name.toUpperCase();
+
+  noteLabels.forEach((label, position) => {
+    label.textContent = variant.notes[position];
+    noteArt[position].forEach((art, artIndex) => art.classList.toggle('is-current', artIndex === index));
+  });
+
+  const message = 'Halo, saya ingin pesan parfum NARA ' + variant.name + ' 50 ml.';
+  orderLinks.forEach(link => {
+    link.href = 'https://wa.me/6282117488321?text=' + encodeURIComponent(message);
+  });
+
+  if (!reducedMotion.matches && 'animate' in Element.prototype) {
+    animatedText.forEach(element => {
+      element.getAnimations().forEach(animation => animation.cancel());
+      element.animate([{ opacity: .25 }, { opacity: 1 }], {
+        duration: 420, easing: 'cubic-bezier(.22,1,.36,1)'
+      });
+    });
+  }
+}
+
+dots.forEach((dot, index) => dot.addEventListener('click', () => selectVariant(index)));
+
+const stage = document.querySelector('.stage');
+const layers = notes.map(element => ({ element, depth: Number(element.dataset.depth) }));
+const drift = { x: 0, y: 0, targetX: 0, targetY: 0, frame: 0 };
+
+function updateDrift() {
+  drift.x += (drift.targetX - drift.x) * .13;
+  drift.y += (drift.targetY - drift.y) * .13;
+
+  const moving = Math.abs(drift.targetX - drift.x) + Math.abs(drift.targetY - drift.y) > .002;
+  layers.forEach(({ element, depth }) => {
+    element.style.setProperty('--drift-x', (moving ? drift.x : drift.targetX) * depth + 'px');
+    element.style.setProperty('--drift-y', (moving ? drift.y : drift.targetY) * depth + 'px');
+  });
+  drift.frame = moving ? requestAnimationFrame(updateDrift) : 0;
+}
+
+function aimDrift(x, y) {
+  drift.targetX = x;
+  drift.targetY = y;
+  if (!drift.frame) drift.frame = requestAnimationFrame(updateDrift);
+}
+
+stage.addEventListener('pointermove', event => {
+  if (!finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+  const bounds = stage.getBoundingClientRect();
+  aimDrift((event.clientX - bounds.left) / bounds.width - .5, (event.clientY - bounds.top) / bounds.height - .5);
+});
+stage.addEventListener('pointerleave', () => aimDrift(0, 0));
+reducedMotion.addEventListener?.('change', () => {
+  if (!reducedMotion.matches) return;
+  cancelAnimationFrame(drift.frame);
+  Object.assign(drift, { x: 0, y: 0, targetX: 0, targetY: 0, frame: 0 });
+  layers.forEach(({ element }) => {
+    element.style.removeProperty('--drift-x');
+    element.style.removeProperty('--drift-y');
+  });
+  animatedText.forEach(element => element.getAnimations?.().forEach(animation => animation.cancel()));
+});
+
+function countUp(element) {
+  const total = Number(element.dataset.count);
+  let start;
+  function tick(now) {
+    start ??= now;
+    const progress = reducedMotion.matches ? 1 : Math.min((now - start) / 1100, 1);
+    element.textContent = Math.round(total * (1 - (1 - progress) ** 3));
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  document.body.classList.add('motion-ready');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      target.classList.add('in');
+      if (!reducedMotion.matches) target.querySelectorAll('[data-count]').forEach(countUp);
+      observer.unobserve(target);
+    });
+  }, { threshold: .13 });
+  document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+}
+</script>
+</body>
+</html>
