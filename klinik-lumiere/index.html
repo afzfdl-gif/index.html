@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMIÈRE — Klinik Kecantikan</title><style>
+*{margin:0;box-sizing:border-box;font-family:Georgia,serif}body{background:#faf6f0;color:#2b2118;overflow-x:hidden}
+nav{display:flex;justify-content:space-between;padding:1.6rem 6vw;letter-spacing:.35em;font-size:.75rem;font-family:system-ui}
+.hero{min-height:90svh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;position:relative}
+.blob{position:absolute;width:55vw;height:55vw;border-radius:50%;background:radial-gradient(circle,#f3d9c8,#faf6f0 70%);right:-15vw;top:5vh;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-40px) scale(1.05)}}
+h1{font-size:clamp(3.5rem,13vw,10rem);line-height:.92;font-weight:400;position:relative}
+h1 em{color:#b97a4e}.sub{max-width:32rem;line-height:1.8;color:#6b5a48;margin-top:1.4rem;font-family:system-ui;position:relative}
+.btn{display:inline-block;width:fit-content;background:#2b2118;color:#faf6f0;padding:1rem 2.2rem;border-radius:999px;text-decoration:none;margin-top:2rem;font-family:system-ui;position:relative}
+section{padding:6rem 6vw}h2{font-size:clamp(2.2rem,7vw,4rem);font-weight:400;margin-bottom:2rem}
+.scroll{display:flex;gap:1.2rem;overflow-x:auto;padding-bottom:1rem;scroll-snap-type:x mandatory}
+.card{min-width:300px;background:#fff;border:1px solid #eadfce;border-radius:28px;padding:2.2rem;scroll-snap-align:start}
+.price{font-size:1.9rem;color:#b97a4e}.card p{font-family:system-ui;color:#6b5a48;line-height:1.6;margin-top:.6rem}
+.reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}.reveal.on{opacity:1;transform:none}
+footer{padding:2rem 6vw;color:#9a8871;border-top:1px solid #eadfce;font-family:system-ui}
+</style></head><body>
+<nav><span>LUMIÈRE</span><span>KLINIK KECANTIKAN · SERANG</span></nav>
+<header class="hero"><div class="blob"></div><p style="letter-spacing:.4em;color:#b97a4e;font-family:system-ui">ESTETIKA MEDIS</p>
+<h1>Kulit sehat,<br><em>percaya diri</em><br>alami.</h1>
+<p class="sub">Perawatan wajah & tubuh oleh dokter bersertifikat. Konsultasi gratis, hasil natural, tanpa downtime berlebihan.</p>
+<a class="btn" href="https://wa.me/6282117488321?text=Halo%20LUMIERE%2C%20mau%20konsultasi%20gratis">Konsultasi Gratis</a></header>
+<section><h2>Treatment Unggulan →</h2><div class="scroll">
+<div class="card reveal"><h3>Facial Glow</h3><p class="price">Rp299rb</p><p>Pembersihan mendalam, serum vitamin C, masker hydrating.</p></div>
+<div class="card reveal"><h3>Laser Brightening</h3><p class="price">Rp799rb</p><p>Mencerahkan flek & bekas jerawat, 3 sesi.</p></div>
+<div class="card reveal"><h3>Skin Booster</h3><p class="price">Rp1,2jt</p><p>Hidrasi dalam, kulit kenyal & bercahaya.</p></div>
+<div class="card reveal"><h3>Body Contouring</h3><p class="price">Rp899rb</p><p>Radio frekuensi untuk kulit kencang.</p></div>
+</div></section>
+<section><h2>Kenapa Lumière</h2><div class="scroll">
+<div class="card reveal"><h3>Dokter Bersertifikat</h3><p>Semua tindakan medis oleh dokter.</p></div>
+<div class="card reveal"><h3>Hasil Natural</h3><p>Tidak berlebihan, tetap seperti kamu.</p></div>
+<div class="card reveal"><h3>Harga Transparan</h3><p>Tidak ada biaya tersembunyi.</p></div>
+</div></section>
+<footer>Halaman demo oleh B&Z Web Studio · Buka tiap hari 10.00–20.00</footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(v=>v.isIntersecting&&v.target.classList.add('on')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el))</script>
+</body></html>
