@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAJAM — Barbershop</title><style>
+*{margin:0;box-sizing:border-box;font-family:system-ui}body{background:#0a0a0a;color:#f5efe4;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:0}.wrap{position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:8vw}
+h1{font-size:clamp(4rem,16vw,13rem);line-height:.85;letter-spacing:-.02em}
+h1 .out{color:transparent;-webkit-text-stroke:2px #d8a24a}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid #333;padding:1rem 0}
+.marquee div{display:inline-block;animation:m 18s linear infinite;font-size:1.4rem;letter-spacing:.3em;color:#d8a24a}
+@keyframes m{to{transform:translateX(-50%)}}
+section{padding:7rem 8vw}.card{background:rgba(20,20,20,.85);border:1px solid #2c2c2c;border-radius:24px;padding:2.2rem;margin-bottom:1.2rem;backdrop-filter:blur(8px)}
+.price{font-size:2.4rem;color:#d8a24a;font-weight:800}.btn{display:inline-block;width:fit-content;background:#d8a24a;color:#111;padding:1rem 2rem;border-radius:999px;text-decoration:none;font-weight:800;margin-top:2rem}
+.reveal{opacity:0;transform:translateY(50px) scale(.97);transition:1s cubic-bezier(.2,.8,.2,1)}.reveal.on{opacity:1;transform:none}
+</style></head><body><canvas id="c"></canvas><div class="wrap">
+<header class="hero"><p style="letter-spacing:.4em;color:#d8a24a">BARBERSHOP · SERANG</p>
+<h1>TAJAM<br><span class="out">BARBER</span></h1>
+<p style="max-width:32rem;color:#cfc7b8;line-height:1.7;margin-top:1.5rem">Gerakkan kursor — partikelnya mengikuti. Cukur rapi tanpa antre, booking slotmu sekarang.</p>
+<a class="btn" href="https://wa.me/6282117488321">Booking via WhatsApp</a></header>
+<div class="marquee"><div>FADE · CROP · POMPADOUR · SHAVING · HOT TOWEL · FADE · CROP · POMPADOUR · SHAVING · HOT TOWEL ·&nbsp;</div></div>
+<section><div class="card reveal"><h2>Reguler Cut</h2><p class="price">Rp35rb</p><p>Cukur + cuci + styling.</p></div>
+<div class="card reveal"><h2>Fade Premium</h2><p class="price">Rp50rb</p><p>Skin fade presisi + hot towel.</p></div>
+<div class="card reveal"><h2>Paket Sultan</h2><p class="price">Rp85rb</p><p>Cukur, shaving, masker, pijat kepala.</p></div></section>
+<footer style="padding:2rem 8vw;color:#888">Halaman demo oleh B&Z Web Studio</footer></div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,mx=-999,my=-999,pts=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+for(let i=0;i<140;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:0,vy:0});
+(function loop(){x.clearRect(0,0,W,H);pts.forEach(p=>{let dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy)||1;
+if(d<160){p.vx+=dx/d*.6;p.vy+=dy/d*.6}p.vx*=.92;p.vy*=.92;p.x+=p.vx;p.y+=p.vy;
+p.x=(p.x+W)%W;p.y=(p.y+H)%H;x.beginPath();x.arc(p.x,p.y,2.2,0,7);x.fillStyle='rgba(216,162,74,.8)';x.fill()});
+requestAnimationFrame(loop)})();
+const io=new IntersectionObserver(e=>e.forEach(v=>v.isIntersecting&&v.target.classList.add('on')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
