@@ -33,4 +33,13 @@ footer{padding:2rem 6vw;color:#9a8871;border-top:1px solid #eadfce;font-family:s
 </div></section>
 <footer>Halaman demo oleh B&Z Web Studio · Buka tiap hari 10.00–20.00</footer>
 <script>const io=new IntersectionObserver(e=>e.forEach(v=>v.isIntersecting&&v.target.classList.add('on')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el))</script>
-</body></html>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.from('h1',{y:120,opacity:0,duration:1.2,ease:'power4.out'});
+gsap.from('.sub,.btn',{y:40,opacity:0,stagger:.15,duration:1,delay:.4,ease:'power3.out'});
+gsap.to('.blob',{y:-160,scale:1.25,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+gsap.utils.toArray('.card').forEach((c,i)=>gsap.from(c,{y:90,opacity:0,rotate:i%2?2:-2,duration:1,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 88%'}}));
+gsap.utils.toArray('h2').forEach(h=>gsap.from(h,{x:-80,opacity:0,duration:1,scrollTrigger:{trigger:h,start:'top 85%'}}));
+</script></body></html>
