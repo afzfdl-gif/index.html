@@ -1,0 +1,26 @@
+{
+  "fps": 30,
+  "frames": 450,
+  "seconds": 15.0,
+  "notes": "Sparse 100% real organic stock SFX at key moments only. Whoosh STRICTLY on the 3 act transitions (never on UI zoom/pan). Zero shimmer, zero jingle, zero bell, zero game SFX, zero VO.",
+  "events": [
+    {"frame": 4,   "file": "ui-btn-fs253168.mp3",      "db": -16.0, "pan": -0.05, "maxDur": 0.16, "role": "key",        "label": "act1-open-umkm-anchor"},
+    {"frame": 39,  "file": "drop-wood-fs339364.mp3",   "db": -13.8, "pan":  0.06, "maxDur": 0.36, "role": "key",        "label": "act1-wa-orange-arrow-lock"},
+    {"frame": 60,  "file": "mouth-pop1-fs269501.mp3",  "db": -15.5, "pan": -0.16, "maxDur": 0.26, "role": "key",        "label": "act1-chat-label-menu"},
+    {"frame": 84,  "file": "pop-soft.mp3",             "db": -15.5, "pan": -0.12, "maxDur": 0.32, "role": "key",        "label": "act1-chat-label-lokasi"},
+
+    {"frame": 144, "file": "whoosh-fast.mp3",          "db": -13.5, "pan":  0.00, "maxDur": 0.78, "role": "transition", "label": "trans1-suck-into-orange-basket"},
+    {"frame": 168, "file": "drop-wood-fs339364.mp3",   "db": -14.5, "pan":  0.00, "maxDur": 0.36, "role": "key",        "label": "act2-basket-settle-berantakan"},
+
+    {"frame": 224, "file": "whoosh-fast.mp3",          "db": -13.0, "pan":  0.00, "maxDur": 0.80, "role": "transition", "label": "trans2-basket-morph-to-addx-dark-grid"},
+
+    {"frame": 244, "file": "tap1-fs387935.mp3",        "db": -15.0, "pan": -0.14, "maxDur": 0.22, "role": "ui-key",     "label": "act3-icon1-menu-glow"},
+    {"frame": 262, "file": "tap5-fs387936.mp3",        "db": -15.0, "pan":  0.14, "maxDur": 0.22, "role": "ui-key",     "label": "act3-icon2-harga-glow"},
+    {"frame": 280, "file": "tap1-fs387935.mp3",        "db": -15.0, "pan": -0.12, "maxDur": 0.22, "role": "ui-key",     "label": "act3-icon3-lokasi-glow"},
+    {"frame": 298, "file": "tap5-fs387936.mp3",        "db": -14.5, "pan":  0.12, "maxDur": 0.22, "role": "ui-key",     "label": "act3-icon4-order-glow"},
+
+    {"frame": 358, "file": "whoosh-fast.mp3",          "db": -13.5, "pan":  0.00, "maxDur": 0.76, "role": "transition", "label": "trans3-grid-converge-to-bz-lockup"},
+    {"frame": 376, "file": "drop-wood-fs339364.mp3",   "db": -13.5, "pan":  0.00, "maxDur": 0.38, "role": "key",        "label": "act4-bz-logo-lock-in"},
+    {"frame": 400, "file": "tick-fs528561.ogg",        "db": -15.8, "pan":  0.04, "maxDur": 0.08, "role": "key",        "label": "act4-cta-wa-pill-settle"}
+  ]
+}
